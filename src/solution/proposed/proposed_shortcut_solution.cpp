@@ -17,9 +17,12 @@ std::vector<State> proposed_shortcut_solution(ProblemInstances problems)
     Environment env = problem.start;
 
     vector<vector<int>> intermediate_one_grid;
-    try{
+    try
+    {
       intermediate_one_grid = create_intermediate_state(env, problem.start.grid, problem.target.grid);
-    }catch(...){
+    }
+    catch (...)
+    {
       logging.fatal("Failed to create intermediate state, skipping this problem.");
       results.push_back(State{false, {}});
       continue;

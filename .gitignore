@@ -30,3 +30,6 @@
 *.exe
 *.out
 *.app
+
+# testcase result can be obtained from running programs.
+**/testcase_result.json

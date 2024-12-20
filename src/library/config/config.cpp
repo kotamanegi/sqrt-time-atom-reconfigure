@@ -10,7 +10,8 @@ using json = nlohmann::json;
 
 bool isInitialized = false;
 
-enum AlgorithmChoice {
+enum AlgorithmChoice
+{
     INVALID,
     PROPOSED_FULL,
     PROPOSED_SHORTCUT,
@@ -18,36 +19,38 @@ enum AlgorithmChoice {
 };
 
 // map TaskState values to JSON as strings
-NLOHMANN_JSON_SERIALIZE_ENUM( AlgorithmChoice, {
-    {INVALID, nullptr},
-    {PROPOSED_FULL, "proposed_full"},
-    {PROPOSED_SHORTCUT, "proposed_shortcut"},
-    {TETRIS, "tetris"}
-})
+NLOHMANN_JSON_SERIALIZE_ENUM(AlgorithmChoice, {{INVALID, nullptr},
+                                               {PROPOSED_FULL, "proposed_full"},
+                                               {PROPOSED_SHORTCUT, "proposed_shortcut"},
+                                               {TETRIS, "tetris"}})
 
-typedef struct Config{
+typedef struct Config
+{
     std::string log_path;
     std::string testcase_path;
     std::string result_path;
     std::string analysis_path;
     AlgorithmChoice algorithm;
-}Config;
+} Config;
 
-void from_json(const json &j, Config &c){
+void from_json(const json &j, Config &c)
+{
     j.at("log_path").get_to(c.log_path);
     j.at("testcase_path").get_to(c.testcase_path);
     j.at("result_path").get_to(c.result_path);
     j.at("analysis_path").get_to(c.analysis_path);
     j.at("algorithm").get_to(c.algorithm);
 }
-void to_json(json &j, const Config &c){
-    j = json{{"log_path", c.log_path}, {"testcase_path", c.testcase_path}, {"result_path", c.result_path}, {"analysis_path", c.analysis_path}
-    , {"algorithm", c.algorithm}};
+void to_json(json &j, const Config &c)
+{
+    j = json{{"log_path", c.log_path}, {"testcase_path", c.testcase_path}, {"result_path", c.result_path}, {"analysis_path", c.analysis_path}, {"algorithm", c.algorithm}};
 }
 
 Config _config;
-void initialize_config(std::string path){
-    if(isInitialized == true){
+void initialize_config(std::string path)
+{
+    if (isInitialized == true)
+    {
         throw std::runtime_error("Config is already initialized.");
     }
     std::ifstream ifs(path);
@@ -57,8 +60,10 @@ void initialize_config(std::string path){
     isInitialized = true;
 }
 
-Config get_config(){
-    if(isInitialized == false){
+Config get_config()
+{
+    if (isInitialized == false)
+    {
         throw std::runtime_error("Config is not initialized.");
     }
     return _config;

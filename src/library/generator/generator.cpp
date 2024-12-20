@@ -58,12 +58,13 @@ ProblemInstances generate_testcase(TestcaseSeed test)
                 {
                     counter++;
                 }
-                if(target.grid[i][j] == 1){
+                if (target.grid[i][j] == 1)
+                {
                     counter--;
                 }
             }
         }
-        assert(counter >= 0);   
+        assert(counter >= 0);
         instances.instances.push_back({start, target});
     }
     return instances;

@@ -11,7 +11,8 @@ typedef struct Environment
   vector<vector<int>> grid;
 } Environment;
 
-typedef struct ProblemInstance{
+typedef struct ProblemInstance
+{
   Environment start;
   Environment target;
 } ProblemInstance;

@@ -17,9 +17,12 @@ std::vector<State> proposed_full_solution(ProblemInstances problems)
     Environment env = problem.start;
     vector<vector<int>> narashi(env.h, vector<int>(env.w, 0));
     int itr = 0;
-    for(int col = 0;col < env.w; ++col){
-      for(int row = 0; row < env.h; ++row){
-        if(problem.start.grid[row][col] == 1){
+    for (int col = 0; col < env.w; ++col)
+    {
+      for (int row = 0; row < env.h; ++row)
+      {
+        if (problem.start.grid[row][col] == 1)
+        {
           narashi[itr % env.h][col] = 1;
           itr++;
         }

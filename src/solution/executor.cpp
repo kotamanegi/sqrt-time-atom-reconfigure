@@ -15,22 +15,23 @@
 
 using namespace std;
 
-TestcaseSeed load_seed(logger& log);
-std::pair<std::vector<State>, AnalysisInfo> launch_solver(logger& log, ProblemInstances testcases);
+TestcaseSeed load_seed(logger &log);
+std::pair<std::vector<State>, AnalysisInfo> launch_solver(logger &log, ProblemInstances testcases);
 std::vector<State> execute_solver(ProblemInstances testcases);
 
-void execute(){
-    logger& log = logger::get_instance();
+void execute()
+{
+    logger &log = logger::get_instance();
     Config config = get_config();
-    
+
     // load testcases
     TestcaseSeed seed = load_seed(log);
-    
+
     // generate testcases
     log.info("Generating testcases...");
     ProblemInstances testcases = generate_testcase(seed);
     log.info("Generated testcases.");
-    
+
     // execute testcases
     auto [result, info] = launch_solver(log, testcases);
 
@@ -43,7 +44,8 @@ void execute(){
     log.info("Finished outputting results.");
 }
 
-TestcaseSeed load_seed(logger& log){
+TestcaseSeed load_seed(logger &log)
+{
     log.info("Loading testcase seeds...");
     Config config = get_config();
     ifstream ifs(config.testcase_path);
@@ -54,9 +56,10 @@ TestcaseSeed load_seed(logger& log){
     return seed;
 }
 
-std::pair<std::vector<State>, AnalysisInfo> launch_solver(logger& log, ProblemInstances testcases){
+std::pair<std::vector<State>, AnalysisInfo> launch_solver(logger &log, ProblemInstances testcases)
+{
     log.info("Executing testcases...");
-    
+
     // Start measuring wall time and CPU time
     auto start_wall_time = chrono::high_resolution_clock::now();
     clock_t start_cpu_time = clock();
@@ -67,7 +70,7 @@ std::pair<std::vector<State>, AnalysisInfo> launch_solver(logger& log, ProblemIn
     // End measuring wall time and CPU time
     auto end_wall_time = chrono::high_resolution_clock::now();
     clock_t end_cpu_time = clock();
-    
+
     // Calculate elapsed times
     chrono::duration<double> elapsed_wall_time = end_wall_time - start_wall_time;
     double elapsed_cpu_time = double(end_cpu_time - start_cpu_time) / CLOCKS_PER_SEC;
@@ -75,17 +78,19 @@ std::pair<std::vector<State>, AnalysisInfo> launch_solver(logger& log, ProblemIn
     // validate results
     log.info("Validating results...");
     std::vector<SolutionEvaluationResult> scores;
-    try{
+    try
+    {
         scores = validate(testcases, result);
-    }catch(std::exception& e){
+    }
+    catch (std::exception &e)
+    {
         log.error("Validation was unsuccessful. Exiting...");
         log.error(e.what());
         AnalysisInfo info = {
             false,
             elapsed_wall_time.count(),
             elapsed_cpu_time,
-            {}
-        };
+            {}};
         throw e;
     }
     log.info("Validation was successful.");
@@ -95,22 +100,25 @@ std::pair<std::vector<State>, AnalysisInfo> launch_solver(logger& log, ProblemIn
         true,
         elapsed_wall_time.count(),
         elapsed_cpu_time,
-        scores
-    };
+        scores};
 
     log.info("Finished executing testcases.");
     return {result, info};
 }
 
-std::vector<State> execute_solver(ProblemInstances testcases){
+std::vector<State> execute_solver(ProblemInstances testcases)
+{
     Config config = get_config();
-    if(config.algorithm == AlgorithmChoice::PROPOSED_FULL){
+    if (config.algorithm == AlgorithmChoice::PROPOSED_FULL)
+    {
         return proposed_full_solution(testcases);
     }
-    if(config.algorithm == AlgorithmChoice::PROPOSED_SHORTCUT){
+    if (config.algorithm == AlgorithmChoice::PROPOSED_SHORTCUT)
+    {
         return proposed_shortcut_solution(testcases);
     }
-    if(config.algorithm == AlgorithmChoice::TETRIS){
+    if (config.algorithm == AlgorithmChoice::TETRIS)
+    {
         return tetris_solution(testcases);
     }
     throw runtime_error("Invalid algorithm choice.");

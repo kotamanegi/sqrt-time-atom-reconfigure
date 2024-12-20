@@ -31,8 +31,10 @@ Environment simulate(Environment env, State state)
         grid[i][j] += new_grid[i][j];
       }
     }
-    for(int i = 0; i < env.h; ++i){
-      for(int j = 0; j < env.w; ++j){
+    for (int i = 0; i < env.h; ++i)
+    {
+      for (int j = 0; j < env.w; ++j)
+      {
         if (grid[i][j] > 1)
         {
           throw runtime_error("Wrong move: multiple atoms in the same cell.");

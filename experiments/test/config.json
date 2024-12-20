@@ -1,0 +1,7 @@
+{
+    "log_path": "/home/kotamanegi/bunsiken-atom-reconfigure/log.json",
+    "testcase_path": "testcase.json",
+    "result_path": "testcase_result.json",
+    "analysis_path": "analysis.json",
+    "algorithm": "proposed_full"
+}

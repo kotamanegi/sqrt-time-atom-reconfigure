@@ -17,7 +17,9 @@ int main(int argc, char *argv[])
         return 1;
     }
     initialize(argv[1]);
+    cout << "Starting program..." << endl;
     execute();
+    cout << "Finished program successfully." << endl;
     finalize();
     return 0;
 }

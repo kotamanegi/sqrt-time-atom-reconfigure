@@ -1,0 +1,13 @@
+{"message":"Initialized config & logger.","timestamp":"2024-12-20T23:20:01Z","type":"info"}
+{"message":["Config",{"algorithm":"tetris","analysis_path":"experiments/20241220/tetris_80_80/analysis.json","log_path":"experiments/20241220/tetris_80_80/log.json","result_path":"experiments/20241220/tetris_80_80/result.json","skip_output_result":true,"testcase_path":"experiments/20241220/tetris_80_80/testcase.json"}],"timestamp":"2024-12-20T23:20:01Z","type":"info"}
+{"message":"Loading testcase seeds...","timestamp":"2024-12-20T23:20:01Z","type":"info"}
+{"message":"Loaded testcase seeds.","timestamp":"2024-12-20T23:20:01Z","type":"info"}
+{"message":"Generating testcases...","timestamp":"2024-12-20T23:20:01Z","type":"info"}
+{"message":"Generated testcases.","timestamp":"2024-12-20T23:20:02Z","type":"info"}
+{"message":"Executing testcases...","timestamp":"2024-12-20T23:20:02Z","type":"info"}
+{"message":"Validating results...","timestamp":"2024-12-20T23:20:07Z","type":"info"}
+{"message":"Validation was successful.","timestamp":"2024-12-20T23:20:41Z","type":"info"}
+{"message":"Creating analysis info...","timestamp":"2024-12-20T23:20:41Z","type":"info"}
+{"message":"Finished executing testcases.","timestamp":"2024-12-20T23:20:41Z","type":"info"}
+{"message":"Outputting results...","timestamp":"2024-12-20T23:20:42Z","type":"info"}
+{"message":"Finished outputting results.","timestamp":"2024-12-20T23:20:42Z","type":"info"}

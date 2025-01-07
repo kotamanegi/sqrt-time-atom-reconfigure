@@ -1,0 +1,33 @@
+[project]
+name = "atom_reconfigure"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "kotamanegi", email = "kotamanegi84@gmail.com" }
+]
+dependencies = [
+    "typer>=0.15.1",
+    "setuptools>=75.6.0",
+    "pydantic>=2.10.4",
+    "matplotlib>=3.10.0",
+    "rsmf>=0.2.1",
+]
+readme = "README.md"
+requires-python = ">= 3.8"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.rye]
+managed = true
+dev-dependencies = []
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["pythonsrc/atom_reconfigure"]
+
+[tool.rye.scripts]
+runner = { cmd = "python -m atom_reconfigure.entrypoint.entrypoint" }

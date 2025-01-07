@@ -31,5 +31,13 @@
 *.out
 *.app
 
+__pycache__
+dist
+
+# non-essental files
+.venv
+node_modules/**
+build
+
 # testcase result can be obtained from running programs.
 **/testcase_result.json

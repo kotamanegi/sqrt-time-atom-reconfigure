@@ -37,10 +37,15 @@ void execute()
 
     // output results
     log.info("Outputting results...");
-    ofstream ofs(config.result_path);
-    ofs << (json)result << endl;
-    ofs = ofstream(config.analysis_path);
-    ofs << (json)info << endl;
+    if (!config.skip_output_result)
+    {
+        ofstream ofs(config.result_path);
+        ofs << (json)result << endl;
+    }
+    {
+        ofstream ofs = ofstream(config.analysis_path);
+        ofs << (json)info << endl;
+    }
     log.info("Finished outputting results.");
 }
 

@@ -1,13 +1,13 @@
-{"message":"Initialized config & logger.","timestamp":"2024-12-20T14:33:09Z","type":"info"}
-{"message":["Config",{"algorithm":"proposed_full","analysis_path":"analysis.json","log_path":"/home/kotamanegi/bunsiken-atom-reconfigure/log.json","result_path":"testcase_result.json","testcase_path":"testcase.json"}],"timestamp":"2024-12-20T14:33:09Z","type":"info"}
-{"message":"Loading testcase seeds...","timestamp":"2024-12-20T14:33:09Z","type":"info"}
-{"message":"Loaded testcase seeds.","timestamp":"2024-12-20T14:33:09Z","type":"info"}
-{"message":"Generating testcases...","timestamp":"2024-12-20T14:33:09Z","type":"info"}
-{"message":"Generated testcases.","timestamp":"2024-12-20T14:33:09Z","type":"info"}
-{"message":"Executing testcases...","timestamp":"2024-12-20T14:33:10Z","type":"info"}
-{"message":"Validating results...","timestamp":"2024-12-20T14:33:11Z","type":"info"}
-{"message":"Validation was successful.","timestamp":"2024-12-20T14:33:13Z","type":"info"}
-{"message":"Creating analysis info...","timestamp":"2024-12-20T14:33:13Z","type":"info"}
-{"message":"Finished executing testcases.","timestamp":"2024-12-20T14:33:13Z","type":"info"}
-{"message":"Outputting results...","timestamp":"2024-12-20T14:33:14Z","type":"info"}
-{"message":"Finished outputting results.","timestamp":"2024-12-20T14:33:23Z","type":"info"}
+{"message":"Initialized config & logger.","timestamp":"2024-12-20T20:45:51Z","type":"info"}
+{"message":["Config",{"algorithm":"proposed_full","analysis_path":"/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/analysis.json","log_path":"/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/log.json","result_path":"/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/testcase_result.json","skip_output_result":true,"testcase_path":"/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/testcase.json"}],"timestamp":"2024-12-20T20:45:51Z","type":"info"}
+{"message":"Loading testcase seeds...","timestamp":"2024-12-20T20:45:51Z","type":"info"}
+{"message":"Loaded testcase seeds.","timestamp":"2024-12-20T20:45:51Z","type":"info"}
+{"message":"Generating testcases...","timestamp":"2024-12-20T20:45:51Z","type":"info"}
+{"message":"Generated testcases.","timestamp":"2024-12-20T20:45:51Z","type":"info"}
+{"message":"Executing testcases...","timestamp":"2024-12-20T20:45:52Z","type":"info"}
+{"message":"Validating results...","timestamp":"2024-12-20T20:46:04Z","type":"info"}
+{"message":"Validation was successful.","timestamp":"2024-12-20T20:46:48Z","type":"info"}
+{"message":"Creating analysis info...","timestamp":"2024-12-20T20:46:48Z","type":"info"}
+{"message":"Finished executing testcases.","timestamp":"2024-12-20T20:46:48Z","type":"info"}
+{"message":"Outputting results...","timestamp":"2024-12-20T20:46:49Z","type":"info"}
+{"message":"Finished outputting results.","timestamp":"2024-12-20T20:46:49Z","type":"info"}

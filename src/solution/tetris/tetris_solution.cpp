@@ -125,6 +125,11 @@ pair<State, Environment> col_rearrange(Environment start, Environment target)
                 cnt--;
             }
         }
+        if (cnt < 0)
+        {
+            logging.error("Failure to do col rearrangement");
+            throw runtime_error("Failure to do col rearrangement");
+        }
         while (cnt != 0)
         {
             // bad news -- we need to find another point (just to evacuate)

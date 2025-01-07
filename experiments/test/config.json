@@ -1,7 +1,8 @@
 {
-    "log_path": "/home/kotamanegi/bunsiken-atom-reconfigure/log.json",
-    "testcase_path": "testcase.json",
-    "result_path": "testcase_result.json",
-    "analysis_path": "analysis.json",
+    "log_path": "/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/log.json",
+    "testcase_path": "/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/testcase.json",
+    "result_path": "/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/testcase_result.json",
+    "analysis_path": "/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/analysis.json",
+    "skip_output_result": true,
     "algorithm": "proposed_full"
 }

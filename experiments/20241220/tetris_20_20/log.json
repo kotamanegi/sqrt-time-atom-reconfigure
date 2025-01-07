@@ -1,0 +1,58 @@
+{"message":"Initialized config & logger.","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":["Config",{"algorithm":"tetris","analysis_path":"experiments/20241220/tetris_20_20/analysis.json","log_path":"experiments/20241220/tetris_20_20/log.json","result_path":"experiments/20241220/tetris_20_20/result.json","skip_output_result":true,"testcase_path":"experiments/20241220/tetris_20_20/testcase.json"}],"timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Loading testcase seeds...","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Loaded testcase seeds.","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Generating testcases...","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Generated testcases.","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Executing testcases...","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failed to create intermediate state","timestamp":"2024-12-20T23:18:17Z","type":"error"}
+{"message":"Failure to do col rearrangement","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Validating results...","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Validation was successful.","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Creating analysis info...","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Finished executing testcases.","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Outputting results...","timestamp":"2024-12-20T23:18:17Z","type":"info"}
+{"message":"Finished outputting results.","timestamp":"2024-12-20T23:18:17Z","type":"info"}

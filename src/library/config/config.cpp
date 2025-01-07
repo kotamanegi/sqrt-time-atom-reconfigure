@@ -30,6 +30,7 @@ typedef struct Config
     std::string testcase_path;
     std::string result_path;
     std::string analysis_path;
+    bool skip_output_result;
     AlgorithmChoice algorithm;
 } Config;
 
@@ -39,11 +40,17 @@ void from_json(const json &j, Config &c)
     j.at("testcase_path").get_to(c.testcase_path);
     j.at("result_path").get_to(c.result_path);
     j.at("analysis_path").get_to(c.analysis_path);
+    j.at("skip_output_result").get_to(c.skip_output_result);
     j.at("algorithm").get_to(c.algorithm);
 }
 void to_json(json &j, const Config &c)
 {
-    j = json{{"log_path", c.log_path}, {"testcase_path", c.testcase_path}, {"result_path", c.result_path}, {"analysis_path", c.analysis_path}, {"algorithm", c.algorithm}};
+    j = json{{"log_path", c.log_path},
+             {"testcase_path", c.testcase_path},
+             {"result_path", c.result_path},
+             {"analysis_path", c.analysis_path},
+             {"skip_output_result", c.skip_output_result},
+             {"algorithm", c.algorithm}};
 }
 
 Config _config;

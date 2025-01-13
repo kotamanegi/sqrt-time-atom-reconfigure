@@ -8,7 +8,8 @@ using json = nlohmann::json;
 typedef struct SolutionEvaluationResult
 {
     bool success;
-    int score;
+    int number_of_captures;
+    int movement_distance;
 } SolutionEvaluationResult;
 
 typedef struct AnalysisInfo
@@ -22,14 +23,16 @@ typedef struct AnalysisInfo
 void from_json(const json &j, SolutionEvaluationResult &result)
 {
     j.at("success").get_to(result.success);
-    j.at("score").get_to(result.score);
+    j.at("number_of_captures").get_to(result.number_of_captures);
+    j.at("movement_distance").get_to(result.movement_distance);
 }
 
 void to_json(json &j, const SolutionEvaluationResult &result)
 {
     j = json{
         {"success", result.success},
-        {"score", result.score}};
+        {"movement_distance", result.movement_distance},
+        {"number_of_captures", result.number_of_captures}};
 }
 
 void from_json(const json &j, AnalysisInfo &info)

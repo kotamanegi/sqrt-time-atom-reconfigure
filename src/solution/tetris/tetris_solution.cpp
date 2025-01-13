@@ -73,22 +73,16 @@ pair<State, Environment> row_rearrange(Environment start, Environment target)
             Move move;
             move.old_row.push_back(row);
             move.new_row.push_back(row);
-            for (int i = 0; i < current_pos.size(); ++i)
+            for (auto x : current_pos)
             {
-                if (current_pos[i] < target_pos[i])
-                {
-                    move.old_col.push_back(current_pos[i]);
-                    move.new_col.push_back(current_pos[i] + 1);
-                    current_pos[i]++;
-                }
-                else if (current_pos[i] > target_pos[i])
-                {
-                    move.old_col.push_back(current_pos[i]);
-                    move.new_col.push_back(current_pos[i] - 1);
-                    current_pos[i]--;
-                }
+                move.old_col.push_back(x);
+            }
+            for (auto x : target_pos)
+            {
+                move.new_col.push_back(x);
             }
             moves.push_back(move);
+            current_pos = target_pos;
         }
         for (int i = 0; i < current_pos.size(); ++i)
         {
@@ -156,22 +150,16 @@ pair<State, Environment> col_rearrange(Environment start, Environment target)
             Move move;
             move.old_col.push_back(col);
             move.new_col.push_back(col);
-            for (int i = 0; i < current_pos.size(); ++i)
+            for (auto x : current_pos)
             {
-                if (current_pos[i] < target_pos[i])
-                {
-                    move.old_row.push_back(current_pos[i]);
-                    move.new_row.push_back(current_pos[i] + 1);
-                    current_pos[i]++;
-                }
-                else if (current_pos[i] > target_pos[i])
-                {
-                    move.old_row.push_back(current_pos[i]);
-                    move.new_row.push_back(current_pos[i] - 1);
-                    current_pos[i]--;
-                }
+                move.old_row.push_back(x);
+            }
+            for (auto x : target_pos)
+            {
+                move.new_row.push_back(x);
             }
             moves.push_back(move);
+            current_pos = target_pos;
         }
         for (int i = 0; i < current_pos.size(); ++i)
         {

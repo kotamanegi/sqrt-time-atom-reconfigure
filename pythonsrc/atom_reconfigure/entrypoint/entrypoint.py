@@ -54,7 +54,8 @@ class Testcase(BaseModel):
 
 class SingleEvaluation(BaseModel):
     success: bool
-    score: int
+    number_of_captures: int
+    movement_distance: int
 
 class Analysis(BaseModel):
     success: bool
@@ -123,7 +124,7 @@ def load_analysises(path: str) -> list[ExperimentFile]:
 formatter = rsmf.setup(r"\documentclass[a4paper,11pt,noarxiv]{quantumarticle}")
 matplotlib.pyplot.rcParams['text.usetex'] = True
 
-def create_X_testsize_Y_score_figure(data: list[ExperimentFile]) -> matplotlib.figure.Figure:
+def create_X_testsize_Y_movementdistance_figure(data: list[ExperimentFile]) -> matplotlib.figure.Figure:
     fig: matplotlib.figure.Figure = formatter.figure(aspect_ratio=0.75)
     ax = fig.add_subplot(111)
     # label by algorithm
@@ -141,7 +142,7 @@ def create_X_testsize_Y_score_figure(data: list[ExperimentFile]) -> matplotlib.f
             for single in exp.analysis.scores_per_instance:
                 if single.success == False:
                     continue
-                score += single.score
+                score += single.movement_distance
                 count += 1
                 
             score /= count
@@ -150,6 +151,7 @@ def create_X_testsize_Y_score_figure(data: list[ExperimentFile]) -> matplotlib.f
         X = [x[0] for x in testcase_size_to_score]
         Y = [x[1] for x in testcase_size_to_score]
         ax.plot(X, Y, label=algorithm, marker=markers[algorithms.index(algorithm)])
+        print("movement distance of " + algorithm + ": " + str(Y[-1]))
     
     # add captions.
     ax.set_xlabel(r"$n$ (grid size)")
@@ -157,6 +159,46 @@ def create_X_testsize_Y_score_figure(data: list[ExperimentFile]) -> matplotlib.f
     ax.set_title(r"Transportation Distance $t_2$")
     ax.set_xlim(0, 110)
     ax.set_ylim(0, 4000)
+    ax.legend()
+    fig.tight_layout()
+
+    return fig
+
+def create_X_testsize_Y_capturecount_figure(data: list[ExperimentFile]) -> matplotlib.figure.Figure:
+    fig: matplotlib.figure.Figure = formatter.figure(aspect_ratio=0.75)
+    ax = fig.add_subplot(111)
+    # label by algorithm
+    algorithms = ["proposed_full", "proposed_shortcut", "tetris"]
+    markers = ['o', 's', '^']
+
+    for algorithm in algorithms:
+        # X axis is testcase grid size (testcase.h)
+        testcase_size_to_score = []
+        for exp in data:
+            if(exp.config.algorithm != algorithm):
+                continue
+            score = 0
+            count = 0
+            for single in exp.analysis.scores_per_instance:
+                if single.success == False:
+                    continue
+                score += single.number_of_captures
+                count += 1
+                
+            score /= count
+            testcase_size_to_score.append((exp.testcase.h, score))
+        testcase_size_to_score.sort(key=lambda x: x[0])
+        X = [x[0] for x in testcase_size_to_score]
+        Y = [x[1] for x in testcase_size_to_score]
+        ax.plot(X, Y, label=algorithm, marker=markers[algorithms.index(algorithm)])
+        print("capture count of " + algorithm + ": " + str(Y[-1]))
+    
+    # add captions.
+    ax.set_xlabel(r"$n$ (grid size)")
+    ax.set_ylabel(r"$t_2$ (time elapsed)")
+    ax.set_title(r"Capture $t_1$")
+    ax.set_xlim(0, 110)
+    ax.set_ylim(0, 1100)
     ax.legend()
     fig.tight_layout()
 
@@ -196,21 +238,86 @@ def create_X_testsize_Y_failure_rate_figure(data: list[ExperimentFile]) -> matpl
     ax.set_ylabel(r"Failure rate")
     ax.set_title(r"Failure rate")
     ax.set_xlim(0, 110)
-    ax.set_ylim(0, 0.1)
+    ax.set_ylim(0, 0.05)
     ax.legend()
     fig.tight_layout()
 
     return fig
+
+def create_X_testsize_Y_execution_time_figure(data: list[ExperimentFile]) -> matplotlib.figure.Figure:
+    fig: matplotlib.figure.Figure = formatter.figure(aspect_ratio=0.75)
+    ax = fig.add_subplot(111)
+    # label by algorithm
+    algorithms = ["proposed_full", "proposed_shortcut", "tetris"]
+    markers = ['o', 's', '^']
+
+    for algorithm in algorithms:
+        # X axis is testcase grid size (testcase.h)
+        testcase_size_to_score = []
+        for exp in data:
+            if(exp.config.algorithm != algorithm):
+                continue
+            testcase_size_to_score.append((exp.testcase.h, exp.analysis.elapsed_wall_time_seconds / len(exp.analysis.scores_per_instance)))
+        testcase_size_to_score.sort(key=lambda x: x[0])
+        X = [x[0] for x in testcase_size_to_score]
+        Y = [x[1] for x in testcase_size_to_score]
+        ax.plot(X, Y, label=algorithm, marker=markers[algorithms.index(algorithm)])
+    
+    
+    # add captions.
+    ax.set_xlabel(r"$n$ (grid size)")
+    ax.set_ylabel(r"Elapsed walltime [s]")
+    ax.set_title(r"Elapsed walltime per instance")
+    ax.set_xlim(0, 110)
+    ax.set_ylim(0, 0.0031)
+    ax.legend()
+    fig.tight_layout()
+
+    return fig
+
 
 @app.command("generate_report")
 def generate_report(path: str):
     print(f"[bold green]Generating report...[/bold green]")
     data = load_analysises(path)
     os.makedirs(os.path.join(path, "figures"), exist_ok=True)
-    fig = create_X_testsize_Y_score_figure(data)
-    fig.savefig(os.path.join(path, "figures/X_testsize_Y_score.pdf"))
+    fig = create_X_testsize_Y_movementdistance_figure(data)
+    fig.savefig(os.path.join(path, "figures/X_testsize_Y_movementdistance.pdf"))
+    fig = create_X_testsize_Y_capturecount_figure(data)
+    fig.savefig(os.path.join(path, "figures/X_testsize_Y_capturecount.pdf"))
     fig = create_X_testsize_Y_failure_rate_figure(data)
     fig.savefig(os.path.join(path, "figures/X_testsize_Y_failureRate.pdf"))
+    fig = create_X_testsize_Y_execution_time_figure(data)
+    fig.savefig(os.path.join(path, "figures/X_testsize_Y_executionTime.pdf"))
+
+def gogo(x: ExperimentFile):
+    score_heikin = 0
+    count = 0
+    for single in x.analysis.scores_per_instance:
+        if single.success == False:
+            continue
+        score_heikin += single.score
+        count += 1
+    score_heikin /= count
+    return score_heikin
+
+@app.command("hook")
+def hook(path: str):
+    data = load_analysises(path)
+    algorithms = ["proposed_full", "proposed_shortcut", "tetris"]
+    # find 100x100 size data
+    data_100x100: list[ExperimentFile] = []
+    for algorithm in algorithms:
+        for exp in data:
+            if exp.testcase.h == 100 and exp.testcase.w == 100 and exp.config.algorithm == algorithm:
+                data_100x100.append(exp)
+    proposed_full:ExperimentFile = data_100x100[0]
+    proposed_shortcut:ExperimentFile = data_100x100[1]
+    tetris: ExperimentFile = data_100x100[2]
+    print(gogo(proposed_full))
+    print(gogo(proposed_shortcut))
+    print(gogo(tetris))
+
 
 if __name__ == "__main__":
     app()

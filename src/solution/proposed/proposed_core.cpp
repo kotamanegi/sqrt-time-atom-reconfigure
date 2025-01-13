@@ -52,8 +52,32 @@ State row_rearrangement(Environment start, Environment target)
     moves.push_back(move);
   }
 
+  // determine where to shift to right.
+  // If we can assure that there's no atom, we don't need to shift.
+  int rightmost_required_shift = start.w - 1;
+  for (int col = start.w - 1; col >= 1; --col)
+  {
+    bool is_empty = true;
+    for (int row = 0; row < start.h; ++row)
+    {
+      if (target.grid[row][col] == 1)
+      {
+        is_empty = false;
+        break;
+      }
+    }
+    if (is_empty)
+    {
+      rightmost_required_shift = col;
+    }
+    else
+    {
+      break;
+    }
+  }
+
   // shift to right.
-  for (int col_border = 0; col_border < start.w - 1; ++col_border)
+  for (int col_border = 0; col_border < rightmost_required_shift; ++col_border)
   {
     Move move;
     // Right-shift operator for the selected row (which will be determined later).
@@ -123,8 +147,32 @@ State col_arrangement(Environment start, Environment target)
     moves.push_back(move);
   }
 
+  // determine where to shift to bottom.
+  // If we can assure that there's no atom, we don't need to shift.
+  int bottom_required_shift = start.h - 1;
+  for (int row = start.h - 1; row >= 1; --row)
+  {
+    bool is_empty = true;
+    for (int col = 0; col < start.w; ++col)
+    {
+      if (target.grid[row][col] == 1)
+      {
+        is_empty = false;
+        break;
+      }
+    }
+    if (is_empty)
+    {
+      bottom_required_shift = row;
+    }
+    else
+    {
+      break;
+    }
+  }
+
   // shift to bottom.
-  for (int row_border = 0; row_border < start.h - 1; ++row_border)
+  for (int row_border = 0; row_border < bottom_required_shift; ++row_border)
   {
     Move move;
     // Down-shift operator for the selected column (which will be determined later).
@@ -213,6 +261,7 @@ vector<vector<int>> create_intermediate_state(Environment env, vector<vector<int
     auto [atom_remaining, row] = pq.top();
     pq.pop();
     int ok = 0;
+    // fill from the left since it's the nearest position.
     for (int j = 0; j < env.w; ++j)
     {
       if (result[row][j] == 0)

@@ -82,5 +82,24 @@ SolutionEvaluationResult validate_single(Environment input, State move, Environm
       }
     }
   }
-  return SolutionEvaluationResult{true, (int)move.placement.size()};
+  int movement_distance = 0;
+  for (int i = 0; i < (int)move.placement.size(); ++i)
+  {
+    int max_dist[2] = {0, 0};
+    for (int j = 0; j < (int)move.placement[i].old_row.size(); ++j)
+    {
+      int dist = abs(move.placement[i].old_row[j] - move.placement[i].new_row[j]);
+      max_dist[0] = std::max(max_dist[0], dist);
+    }
+    for (int j = 0; j < (int)move.placement[i].old_col.size(); ++j)
+    {
+      int dist = abs(move.placement[i].old_col[j] - move.placement[i].new_col[j]);
+      max_dist[1] = std::max(max_dist[1], dist);
+    }
+    movement_distance += max_dist[0] + max_dist[1];
+  }
+  return SolutionEvaluationResult{
+      true,
+      (int)move.placement.size(),
+      movement_distance};
 }

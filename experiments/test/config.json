@@ -4,5 +4,5 @@
     "result_path": "/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/testcase_result.json",
     "analysis_path": "/home/kotamanegi/bunsiken-atom-reconfigure/experiments/test/analysis.json",
     "skip_output_result": true,
-    "algorithm": "proposed_full"
+    "algorithm": "origami"
 }

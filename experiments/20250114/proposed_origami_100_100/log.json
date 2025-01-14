@@ -1,0 +1,13 @@
+{"message":"Initialized config & logger.","timestamp":"2025-01-14T22:38:21Z","type":"info"}
+{"message":["Config",{"algorithm":"proposed_origami","analysis_path":"experiments/20250114/proposed_origami_100_100/analysis.json","log_path":"experiments/20250114/proposed_origami_100_100/log.json","result_path":"experiments/20250114/proposed_origami_100_100/result.json","skip_output_result":true,"testcase_path":"experiments/20250114/proposed_origami_100_100/testcase.json"}],"timestamp":"2025-01-14T22:38:21Z","type":"info"}
+{"message":"Loading testcase seeds...","timestamp":"2025-01-14T22:38:21Z","type":"info"}
+{"message":"Loaded testcase seeds.","timestamp":"2025-01-14T22:38:21Z","type":"info"}
+{"message":"Generating testcases...","timestamp":"2025-01-14T22:38:21Z","type":"info"}
+{"message":"Generated testcases.","timestamp":"2025-01-14T22:38:21Z","type":"info"}
+{"message":"Executing testcases...","timestamp":"2025-01-14T22:38:22Z","type":"info"}
+{"message":"Validating results...","timestamp":"2025-01-14T22:38:22Z","type":"info"}
+{"message":"Validation was successful.","timestamp":"2025-01-14T22:38:31Z","type":"info"}
+{"message":"Creating analysis info...","timestamp":"2025-01-14T22:38:31Z","type":"info"}
+{"message":"Finished executing testcases.","timestamp":"2025-01-14T22:38:31Z","type":"info"}
+{"message":"Outputting results...","timestamp":"2025-01-14T22:38:31Z","type":"info"}
+{"message":"Finished outputting results.","timestamp":"2025-01-14T22:38:31Z","type":"info"}

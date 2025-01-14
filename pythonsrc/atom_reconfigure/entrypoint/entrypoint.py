@@ -78,7 +78,7 @@ def create_configures(path: str):
         testcase = Testcase(h=i * 10, w=i * 10, count=1000, seed=998244353)
         testcaselist.append(testcase)
     
-    algorithms = ["proposed_full", "proposed_shortcut", "tetris"]
+    algorithms = ["proposed_full", "proposed_shortcut", "tetris", "origami", "proposed_origami"]
     for algorithm in algorithms:
         for testcase in testcaselist:
             new_path = os.path.join(path, f"{algorithm}_{testcase.h}_{testcase.w}")
@@ -128,8 +128,8 @@ def create_X_testsize_Y_movementdistance_figure(data: list[ExperimentFile]) -> m
     fig: matplotlib.figure.Figure = formatter.figure(aspect_ratio=0.75)
     ax = fig.add_subplot(111)
     # label by algorithm
-    algorithms = ["proposed_full", "proposed_shortcut", "tetris"]
-    markers = ['o', 's', '^']
+    algorithms = ["proposed_full", "proposed_shortcut", "tetris", "origami", "proposed_origami"]
+    markers = ['o', 's', '^', 'x', '+']
 
     for algorithm in algorithms:
         # X axis is testcase grid size (testcase.h)
@@ -168,8 +168,8 @@ def create_X_testsize_Y_capturecount_figure(data: list[ExperimentFile]) -> matpl
     fig: matplotlib.figure.Figure = formatter.figure(aspect_ratio=0.75)
     ax = fig.add_subplot(111)
     # label by algorithm
-    algorithms = ["proposed_full", "proposed_shortcut", "tetris"]
-    markers = ['o', 's', '^']
+    algorithms = ["proposed_full", "proposed_shortcut", "tetris", "origami", "proposed_origami"]
+    markers = ['o', 's', '^', 'x', '+']
 
     for algorithm in algorithms:
         # X axis is testcase grid size (testcase.h)
@@ -208,8 +208,8 @@ def create_X_testsize_Y_failure_rate_figure(data: list[ExperimentFile]) -> matpl
     fig: matplotlib.figure.Figure = formatter.figure(aspect_ratio=0.75)
     ax = fig.add_subplot(111)
     # label by algorithm
-    algorithms = ["proposed_full", "proposed_shortcut", "tetris"]
-    markers = ['o', 's', '^']
+    algorithms = ["proposed_full", "proposed_shortcut", "tetris", "origami", "proposed_origami"]
+    markers = ['o', 's', '^', 'x', '+']
 
     for algorithm in algorithms:
         # X axis is testcase grid size (testcase.h)
@@ -248,8 +248,8 @@ def create_X_testsize_Y_execution_time_figure(data: list[ExperimentFile]) -> mat
     fig: matplotlib.figure.Figure = formatter.figure(aspect_ratio=0.75)
     ax = fig.add_subplot(111)
     # label by algorithm
-    algorithms = ["proposed_full", "proposed_shortcut", "tetris"]
-    markers = ['o', 's', '^']
+    algorithms = ["proposed_full", "proposed_shortcut", "tetris", "origami", "proposed_origami"]
+    markers = ['o', 's', '^', 'x', '+']
 
     for algorithm in algorithms:
         # X axis is testcase grid size (testcase.h)

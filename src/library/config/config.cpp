@@ -15,14 +15,18 @@ enum AlgorithmChoice
     INVALID,
     PROPOSED_FULL,
     PROPOSED_SHORTCUT,
-    TETRIS
+    TETRIS,
+    ORIGAMI,
+    PROPOSED_ORIGAMI
 };
 
 // map TaskState values to JSON as strings
 NLOHMANN_JSON_SERIALIZE_ENUM(AlgorithmChoice, {{INVALID, nullptr},
                                                {PROPOSED_FULL, "proposed_full"},
                                                {PROPOSED_SHORTCUT, "proposed_shortcut"},
-                                               {TETRIS, "tetris"}})
+                                               {TETRIS, "tetris"},
+                                               {ORIGAMI, "origami"},
+                                               {PROPOSED_ORIGAMI, "proposed_origami"}});
 
 typedef struct Config
 {

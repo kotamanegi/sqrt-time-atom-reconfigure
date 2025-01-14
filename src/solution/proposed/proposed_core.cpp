@@ -68,7 +68,7 @@ State row_rearrangement(Environment start, Environment target)
     }
     if (is_empty)
     {
-      rightmost_required_shift = col;
+      rightmost_required_shift = col - 1;
     }
     else
     {
@@ -163,7 +163,7 @@ State col_arrangement(Environment start, Environment target)
     }
     if (is_empty)
     {
-      bottom_required_shift = row;
+      bottom_required_shift = row - 1;
     }
     else
     {

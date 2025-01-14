@@ -10,6 +10,8 @@
 #include "solution/proposed/proposed_full_solution.cpp"
 #include "solution/proposed/proposed_shortcut_solution.cpp"
 #include "solution/tetris/tetris_solution.cpp"
+#include "solution/origami/origami.cpp"
+#include "solution/proposed/proposed_origami_solution.cpp"
 #include <chrono>
 #include <ctime>
 
@@ -125,6 +127,14 @@ std::vector<State> execute_solver(ProblemInstances testcases)
     if (config.algorithm == AlgorithmChoice::TETRIS)
     {
         return tetris_solution(testcases);
+    }
+    if (config.algorithm == AlgorithmChoice::ORIGAMI)
+    {
+        return origami_solution(testcases);
+    }
+    if (config.algorithm == AlgorithmChoice::PROPOSED_ORIGAMI)
+    {
+        return proposed_origami_solution(testcases);
     }
     throw runtime_error("Invalid algorithm choice.");
 }

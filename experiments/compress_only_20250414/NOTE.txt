@@ -1,0 +1,2 @@
+Only compress algorithm has been reevaluated.
+Other algorithms are based on the result of 20250115.

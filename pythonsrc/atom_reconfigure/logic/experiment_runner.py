@@ -1,0 +1,93 @@
+import math
+import os
+import subprocess
+from rich import print
+from .models import Config, TestcaseGenerationSeed, AlgorithmChoice, ProblemType
+
+
+def build_project():
+    """プロジェクトをビルドする"""
+    print(f"[bold green]Building project...[/bold green]")
+    subprocess.run("make build", shell=True)
+
+
+def run_experiment(path: str):
+    """指定されたパスで実験を実行する"""
+    build_project()
+    print(f"[bold green]Running experiments at {path}... [/bold green]")
+    for pathname, dirnames, filenames in os.walk(path):
+        for filename in filenames:
+            if filename != "config.json":
+                continue
+            filepath = os.path.join(pathname, filename)
+            print("[yellow]> Running experiment on file: " + filepath + "[/yellow]")
+            proc = subprocess.run(f"./build/entrypoint {filepath}", shell=True)
+            if proc.returncode != 0:
+                print("[bold red]Error running experiment![/bold red]")
+                print("[bold red]Exiting...[/bold red]")
+                return
+            print("[green]Experiment completed successfully![/green]")
+
+
+def create_configures(path: str):
+    """実験設定ファイルを作成する"""
+    print(f"[bold green]Creating configures...[/bold green]")
+
+    # Grid Reconfiguration
+    number_of_atoms = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
+    testcaselist = []
+    for atom_count in number_of_atoms:
+        expected_l = math.sqrt(atom_count * 2)
+        testcase = TestcaseGenerationSeed(
+            # 近い値を使うため、整数に変換
+            h=int(expected_l), 
+            w=int(expected_l), 
+            number_of_testcases=100,
+            seed=998244353,
+            problem_type=ProblemType.GRID_RECONFIGURATION
+        )
+        testcaselist.append(testcase)
+
+    # アルゴリズム名をAlgorithmChoice enumに合わせる
+    algorithms = [AlgorithmChoice.TETRIS, AlgorithmChoice.PROPOSED_GRID_RECONFIGURATION, AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION]  # [AlgorithmChoice.TETRIS, など他のアルゴリズムも追加可能]
+    for algorithm in algorithms:
+        for testcase in testcaselist:
+            new_path = os.path.join(path, f"grid_{algorithm.value}_{testcase.h}_{testcase.w}")
+            config = Config(
+                log_path=os.path.join(new_path, "log.json"),
+                analysis_path=os.path.join(new_path, "analysis.json"),
+                testcase=testcase,
+                algorithm=algorithm,
+                validate_solution=testcase.h < 100,  # 小さいケースでは検証する
+            )
+            os.makedirs(new_path, exist_ok=True)
+            with open(new_path + "/config.json", "w") as f:
+                f.write(config.model_dump_json())
+
+    testcaselist = []
+    for atom_count in number_of_atoms:
+        expected_l = math.sqrt(atom_count * 2)
+        testcase = TestcaseGenerationSeed(
+            h=int(expected_l), 
+            w=int(expected_l), 
+            number_of_testcases=100, 
+            seed=998244353,
+            problem_type=ProblemType.ARBITRARY_RECONFIGURATION
+        )
+        testcaselist.append(testcase)
+    
+    # Arbitrary Reconfiguration
+    algorithms = [AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION, AlgorithmChoice.TETRIS]
+    for algorithm in algorithms:
+        for testcase in testcaselist:
+            new_path = os.path.join(path, f"arbitrary_{algorithm.value}_{testcase.h}_{testcase.w}")
+            config = Config(
+                log_path=os.path.join(new_path, "log.json"),
+                analysis_path=os.path.join(new_path, "analysis.json"),
+                testcase=testcase,
+                algorithm=algorithm,
+                validate_solution=testcase.h < 100,
+            )
+            os.makedirs(new_path, exist_ok=True)
+            with open(new_path + "/config.json", "w") as f:
+                f.write(config.model_dump_json())

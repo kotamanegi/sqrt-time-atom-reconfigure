@@ -18,8 +18,8 @@ typedef struct Move
 
 typedef struct State
 {
-  bool isValidSolution = false;
   vector<Move> placement;
+  vector<vector<int>> grid;
 } State;
 
 void from_json(const json &j, Move &m)
@@ -35,10 +35,9 @@ void to_json(json &j, const Move &m)
 }
 void from_json(const json &j, State &s)
 {
-  j.at("isValidSolution").get_to(s.isValidSolution);
   j.at("placement").get_to(s.placement);
 }
 void to_json(json &j, const State &s)
 {
-  j = json{{"isValidSolution", s.isValidSolution}, {"placement", s.placement}};
+  j = json{{"placement", s.placement}};
 }

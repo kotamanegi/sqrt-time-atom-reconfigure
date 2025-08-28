@@ -1,0 +1,67 @@
+{
+    "elapsed_cpu_time_seconds": 0.0002455,
+    "elapsed_wall_time_seconds": 0.00024625900000000003,
+    "scores_per_instance": [
+        {
+            "is_successful": true,
+            "movement_distance_linear": 156,
+            "movement_distance_squared": 156.0,
+            "number_of_captures": 156
+        },
+        {
+            "is_successful": true,
+            "movement_distance_linear": 156,
+            "movement_distance_squared": 156.0,
+            "number_of_captures": 156
+        },
+        {
+            "is_successful": true,
+            "movement_distance_linear": 156,
+            "movement_distance_squared": 156.0,
+            "number_of_captures": 156
+        },
+        {
+            "is_successful": true,
+            "movement_distance_linear": 156,
+            "movement_distance_squared": 156.0,
+            "number_of_captures": 156
+        },
+        {
+            "is_successful": true,
+            "movement_distance_linear": 156,
+            "movement_distance_squared": 156.0,
+            "number_of_captures": 156
+        },
+        {
+            "is_successful": true,
+            "movement_distance_linear": 155,
+            "movement_distance_squared": 155.0,
+            "number_of_captures": 155
+        },
+        {
+            "is_successful": true,
+            "movement_distance_linear": 156,
+            "movement_distance_squared": 156.0,
+            "number_of_captures": 156
+        },
+        {
+            "is_successful": true,
+            "movement_distance_linear": 156,
+            "movement_distance_squared": 156.0,
+            "number_of_captures": 156
+        },
+        {
+            "is_successful": true,
+            "movement_distance_linear": 154,
+            "movement_distance_squared": 154.0,
+            "number_of_captures": 154
+        },
+        {
+            "is_successful": true,
+            "movement_distance_linear": 155,
+            "movement_distance_squared": 155.0,
+            "number_of_captures": 155
+        }
+    ],
+    "success": true
+}

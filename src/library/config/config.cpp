@@ -13,48 +13,74 @@ bool isInitialized = false;
 enum AlgorithmChoice
 {
     INVALID,
-    PROPOSED_FULL,
-    PROPOSED_SHORTCUT,
     TETRIS,
-    ORIGAMI,
-    PROPOSED_ORIGAMI
+    PROPOSED_ARBITRARY_RECONFIGURATION,
+    PROPOSED_GRID_RECONFIGURATION,
 };
 
 // map TaskState values to JSON as strings
 NLOHMANN_JSON_SERIALIZE_ENUM(AlgorithmChoice, {{INVALID, nullptr},
-                                               {PROPOSED_FULL, "proposed_full"},
-                                               {PROPOSED_SHORTCUT, "proposed_shortcut"},
                                                {TETRIS, "tetris"},
-                                               {ORIGAMI, "origami"},
-                                               {PROPOSED_ORIGAMI, "proposed_origami"}});
+                                               {PROPOSED_ARBITRARY_RECONFIGURATION, "proposed_arbitrary_reconfiguration"},
+                                               {PROPOSED_GRID_RECONFIGURATION, "proposed_grid_reconfiguration"}});
+
+enum ProblemType
+{
+    INVALID_PROBLEM,
+    ARBITRARY_RECONFIGURATION,
+    GRID_RECONFIGURATION,
+};
+
+NLOHMANN_JSON_SERIALIZE_ENUM(ProblemType, {{INVALID_PROBLEM, nullptr},
+                                           {ARBITRARY_RECONFIGURATION, "arbitrary_reconfiguration"},
+                                           {GRID_RECONFIGURATION, "grid_reconfiguration"}});
+
+typedef struct TestcaseGenerationSeed
+{
+    int h;
+    int w;
+    int seed;
+    int number_of_testcases;
+    ProblemType problem_type = ProblemType::INVALID_PROBLEM; // default to INVALID_PROBLEM
+} TestcaseGenerationSeed;
+
+void to_json(json &j, const TestcaseGenerationSeed &t)
+{
+    j = json{{"h", t.h}, {"w", t.w}, {"number_of_testcases", t.number_of_testcases}, {"seed", t.seed}, {"problem_type", t.problem_type}};
+}
+void from_json(const json &j, TestcaseGenerationSeed &t)
+{
+    j.at("h").get_to(t.h);
+    j.at("w").get_to(t.w);
+    j.at("number_of_testcases").get_to(t.number_of_testcases);
+    j.at("seed").get_to(t.seed);
+    j.at("problem_type").get_to(t.problem_type);
+}
 
 typedef struct Config
 {
     std::string log_path;
-    std::string testcase_path;
-    std::string result_path;
     std::string analysis_path;
-    bool skip_output_result;
+    TestcaseGenerationSeed testcase;
     AlgorithmChoice algorithm;
+    bool validate_solution = true; // whether to validate the solution
 } Config;
 
 void from_json(const json &j, Config &c)
 {
     j.at("log_path").get_to(c.log_path);
-    j.at("testcase_path").get_to(c.testcase_path);
-    j.at("result_path").get_to(c.result_path);
+    j.at("testcase").get_to(c.testcase);
     j.at("analysis_path").get_to(c.analysis_path);
-    j.at("skip_output_result").get_to(c.skip_output_result);
     j.at("algorithm").get_to(c.algorithm);
+    j.at("validate_solution").get_to(c.validate_solution);
 }
 void to_json(json &j, const Config &c)
 {
     j = json{{"log_path", c.log_path},
-             {"testcase_path", c.testcase_path},
-             {"result_path", c.result_path},
+             {"testcase", c.testcase},
              {"analysis_path", c.analysis_path},
-             {"skip_output_result", c.skip_output_result},
-             {"algorithm", c.algorithm}};
+             {"algorithm", c.algorithm},
+             {"validate_solution", c.validate_solution}};
 }
 
 Config _config;

@@ -1,0 +1,1 @@
+{"log_path":"./experiments/20250813/grid_proposed_arbitrary_reconfiguration_632_632/log.json","analysis_path":"./experiments/20250813/grid_proposed_arbitrary_reconfiguration_632_632/analysis.json","testcase":{"h":632,"w":632,"seed":998244353,"number_of_testcases":100,"problem_type":"grid_reconfiguration"},"algorithm":"proposed_arbitrary_reconfiguration","validate_solution":false}

@@ -3,138 +3,135 @@
 #include "bits/stdc++.h"
 #include "library/config/config.cpp"
 #include "library/logger/logger.cpp"
-#include "library/io/testcase_seed.cpp"
 #include "library/generator/generator.cpp"
 #include "library/io/analysis.cpp"
 #include "library/validator/validate.cpp"
-#include "solution/proposed/proposed_full_solution.cpp"
-#include "solution/proposed/proposed_shortcut_solution.cpp"
-#include "solution/tetris/tetris_solution.cpp"
-#include "solution/origami/origami.cpp"
-#include "solution/proposed/proposed_origami_solution.cpp"
+#include "library/validator/evaluator.cpp"
+#include "solution/tetris/original_tetris_rearrange.cpp"
+#include "solution/tetris/arbitrary_refined_tetris.cpp"
+#include "solution/proposed/problem_solving/grid_reconfiguration.cpp"
 #include <chrono>
 #include <ctime>
 
 using namespace std;
 
-TestcaseSeed load_seed(logger &log);
-std::pair<std::vector<State>, AnalysisInfo> launch_solver(logger &log, ProblemInstances testcases);
-std::vector<State> execute_solver(ProblemInstances testcases);
+AnalysisInfo launch_solver(logger &log, ProblemInstanceGenerator &generator);
+State execute_solver(Config &config, ProblemInstance testcase);
 
 void execute()
 {
     logger &log = logger::get_instance();
     Config config = get_config();
 
-    // load testcases
-    TestcaseSeed seed = load_seed(log);
-
     // generate testcases
-    log.info("Generating testcases...");
-    ProblemInstances testcases = generate_testcase(seed);
-    log.info("Generated testcases.");
+    log.info("Initializing ProblemInstanceGenerator...");
+    ProblemInstanceGenerator generator(config.testcase.h, 0.5, config.testcase.problem_type, config.testcase.seed);
+    log.info("Initialized ProblemInstanceGenerator.");
 
     // execute testcases
-    auto [result, info] = launch_solver(log, testcases);
+    auto info = launch_solver(log, generator);
 
-    // output results
-    log.info("Outputting results...");
-    if (!config.skip_output_result)
-    {
-        ofstream ofs(config.result_path);
-        ofs << (json)result << endl;
-    }
+    // output analysis
+    log.info("Outputting analysis...");
     {
         ofstream ofs = ofstream(config.analysis_path);
         ofs << (json)info << endl;
     }
-    log.info("Finished outputting results.");
+    log.info("Finished outputting analysis.");
 }
 
-TestcaseSeed load_seed(logger &log)
-{
-    log.info("Loading testcase seeds...");
-    Config config = get_config();
-    ifstream ifs(config.testcase_path);
-    json j;
-    ifs >> j;
-    TestcaseSeed seed = j;
-    log.info("Loaded testcase seeds.");
-    return seed;
-}
-
-std::pair<std::vector<State>, AnalysisInfo> launch_solver(logger &log, ProblemInstances testcases)
+AnalysisInfo launch_solver(logger &log, ProblemInstanceGenerator &generator)
 {
     log.info("Executing testcases...");
 
     // Start measuring wall time and CPU time
-    auto start_wall_time = chrono::high_resolution_clock::now();
-    clock_t start_cpu_time = clock();
+    Config config = get_config();
+    vector<double> elapsed_wall_times;
+    vector<double> elapsed_cpu_times;
+    std::vector<SolutionEvaluationResult> evaluation_results;
 
-    // execute algorithm
-    std::vector<State> result = execute_solver(testcases);
-
-    // End measuring wall time and CPU time
-    auto end_wall_time = chrono::high_resolution_clock::now();
-    clock_t end_cpu_time = clock();
-
-    // Calculate elapsed times
-    chrono::duration<double> elapsed_wall_time = end_wall_time - start_wall_time;
-    double elapsed_cpu_time = double(end_cpu_time - start_cpu_time) / CLOCKS_PER_SEC;
-
-    // validate results
-    log.info("Validating results...");
-    std::vector<SolutionEvaluationResult> scores;
-    try
+    for (int i = 0; i < config.testcase.number_of_testcases; i++)
     {
-        scores = validate(testcases, result);
+        ProblemInstance testcase = generator.generate_testcase();
+
+        // start measuring wall time and CPU time
+        auto start_wall_time = chrono::high_resolution_clock::now();
+        clock_t start_cpu_time = clock();
+
+        // Run the solver
+        auto result = execute_solver(config, testcase);
+
+        // End measuring wall time and CPU time
+        auto end_wall_time = chrono::high_resolution_clock::now();
+        clock_t end_cpu_time = clock();
+
+        try
+        {
+            auto evaluation_result = evaluate(result);
+            if (config.validate_solution && evaluation_result.is_successful == true)
+            {
+                bool isOk = validate(testcase, result);
+                if (isOk == false)
+                {
+                    throw runtime_error("Validation failed for testcase " + to_string(i));
+                }
+            }
+            evaluation_results.push_back(evaluation_result);
+        }
+        catch (std::exception &e)
+        {
+            log.error("Validation was unsuccessful. Exiting...");
+            log.error(e.what());
+            throw e;
+        }
+
+        chrono::duration<double> elapsed_wall_time = end_wall_time - start_wall_time;
+        double elapsed_cpu_time = double(end_cpu_time - start_cpu_time) / CLOCKS_PER_SEC;
+
+        elapsed_wall_times.push_back(elapsed_wall_time.count());
+        elapsed_cpu_times.push_back(elapsed_cpu_time);
     }
-    catch (std::exception &e)
-    {
-        log.error("Validation was unsuccessful. Exiting...");
-        log.error(e.what());
-        AnalysisInfo info = {
-            false,
-            elapsed_wall_time.count(),
-            elapsed_cpu_time,
-            {}};
-        throw e;
-    }
-    log.info("Validation was successful.");
 
     log.info("Creating analysis info...");
+    double total_wall_time = accumulate(elapsed_wall_times.begin(), elapsed_wall_times.end(), 0.0);
+    double total_cpu_time = accumulate(elapsed_cpu_times.begin(), elapsed_cpu_times.end(), 0.0);
     AnalysisInfo info = {
         true,
-        elapsed_wall_time.count(),
-        elapsed_cpu_time,
-        scores};
+        total_wall_time / config.testcase.number_of_testcases,
+        total_cpu_time / config.testcase.number_of_testcases,
+        evaluation_results};
 
     log.info("Finished executing testcases.");
-    return {result, info};
+    return info;
 }
 
-std::vector<State> execute_solver(ProblemInstances testcases)
+State execute_solver(Config &config, ProblemInstance testcase)
 {
-    Config config = get_config();
-    if (config.algorithm == AlgorithmChoice::PROPOSED_FULL)
-    {
-        return proposed_full_solution(testcases);
-    }
-    if (config.algorithm == AlgorithmChoice::PROPOSED_SHORTCUT)
-    {
-        return proposed_shortcut_solution(testcases);
-    }
     if (config.algorithm == AlgorithmChoice::TETRIS)
     {
-        return tetris_solution(testcases);
+        if (testcase.problem_type == ProblemType::GRID_RECONFIGURATION)
+        {
+            return tetris_solution(testcase);
+        }
+        else
+        {
+            return arbitrary_tetris_solution(testcase);
+        }
     }
-    if (config.algorithm == AlgorithmChoice::ORIGAMI)
+    if (config.algorithm == AlgorithmChoice::PROPOSED_GRID_RECONFIGURATION)
     {
-        return origami_solution(testcases);
+        return GridReconfiguration(testcase.start.grid);
     }
-    if (config.algorithm == AlgorithmChoice::PROPOSED_ORIGAMI)
+    if (config.algorithm == AlgorithmChoice::PROPOSED_ARBITRARY_RECONFIGURATION)
     {
-        return proposed_origami_solution(testcases);
+        if (testcase.problem_type == ProblemType::GRID_RECONFIGURATION)
+        {
+            return GridReconfigurationBasedOnArbitraryReconfiguration(testcase.start.grid);
+        }
+        else
+        {
+            return HybridArbitraryReconfiguration(testcase.start.grid, testcase.target_for_arbitrary_reconfiguration.grid);
+        }
     }
     throw runtime_error("Invalid algorithm choice.");
 }

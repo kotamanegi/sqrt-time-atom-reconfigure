@@ -2,6 +2,9 @@
 
 #include "bits/stdc++.h"
 #include "nlohmann/json.hpp"
+#include "library/io/env.cpp"
+#include "library/config/config.cpp"
+
 using namespace std;
 
 typedef struct Environment
@@ -14,7 +17,8 @@ typedef struct Environment
 typedef struct ProblemInstance
 {
   Environment start;
-  Environment target;
+  Environment target_for_arbitrary_reconfiguration;
+  ProblemType problem_type;
 } ProblemInstance;
 
 typedef struct ProblemInstances
@@ -36,13 +40,14 @@ void from_json(const nlohmann::json &j, Environment &e)
 
 void to_json(nlohmann::json &j, const ProblemInstance &p)
 {
-  j = nlohmann::json{{"start", p.start}, {"target", p.target}};
+  j = nlohmann::json{{"start", p.start}, {"target_for_arbitrary_reconfiguration", p.target_for_arbitrary_reconfiguration}, {"problem_type", p.problem_type}};
 }
 
 void from_json(const nlohmann::json &j, ProblemInstance &p)
 {
   j.at("start").get_to(p.start);
-  j.at("target").get_to(p.target);
+  j.at("target_for_arbitrary_reconfiguration").get_to(p.target_for_arbitrary_reconfiguration);
+  j.at("problem_type").get_to(p.problem_type);
 }
 
 void to_json(nlohmann::json &j, const ProblemInstances &p)

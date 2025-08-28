@@ -1,0 +1,9 @@
+{"message":"Initialized config & logger.","timestamp":"2025-08-28T21:54:44Z","type":"info"}
+{"message":["Config",{"algorithm":"proposed_arbitrary_reconfiguration","analysis_path":"./experiments/20250827/arbitrary_proposed_arbitrary_reconfiguration_141_141/analysis.json","log_path":"./experiments/20250827/arbitrary_proposed_arbitrary_reconfiguration_141_141/log.json","testcase":{"h":141,"number_of_testcases":100,"problem_type":"arbitrary_reconfiguration","seed":998244353,"w":141},"validate_solution":false}],"timestamp":"2025-08-28T21:54:44Z","type":"info"}
+{"message":"Initializing ProblemInstanceGenerator...","timestamp":"2025-08-28T21:54:44Z","type":"info"}
+{"message":"Initialized ProblemInstanceGenerator.","timestamp":"2025-08-28T21:54:44Z","type":"info"}
+{"message":"Executing testcases...","timestamp":"2025-08-28T21:54:44Z","type":"info"}
+{"message":"Creating analysis info...","timestamp":"2025-08-28T21:54:45Z","type":"info"}
+{"message":"Finished executing testcases.","timestamp":"2025-08-28T21:54:45Z","type":"info"}
+{"message":"Outputting analysis...","timestamp":"2025-08-28T21:54:45Z","type":"info"}
+{"message":"Finished outputting analysis.","timestamp":"2025-08-28T21:54:45Z","type":"info"}

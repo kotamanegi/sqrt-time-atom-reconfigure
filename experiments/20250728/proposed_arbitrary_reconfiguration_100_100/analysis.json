@@ -1,0 +1,57 @@
+{
+    "elapsed_cpu_time_seconds": 0.0011705999999999997,
+    "elapsed_wall_time_seconds": 0.0010749639,
+    "scores_per_instance": [
+        {
+            "movement_distance_linear": 396,
+            "movement_distance_squared": 396.0,
+            "number_of_captures": 396
+        },
+        {
+            "movement_distance_linear": 396,
+            "movement_distance_squared": 396.0,
+            "number_of_captures": 396
+        },
+        {
+            "movement_distance_linear": 396,
+            "movement_distance_squared": 396.0,
+            "number_of_captures": 396
+        },
+        {
+            "movement_distance_linear": 396,
+            "movement_distance_squared": 396.0,
+            "number_of_captures": 396
+        },
+        {
+            "movement_distance_linear": 396,
+            "movement_distance_squared": 396.0,
+            "number_of_captures": 396
+        },
+        {
+            "movement_distance_linear": 395,
+            "movement_distance_squared": 395.0,
+            "number_of_captures": 395
+        },
+        {
+            "movement_distance_linear": 396,
+            "movement_distance_squared": 396.0,
+            "number_of_captures": 396
+        },
+        {
+            "movement_distance_linear": 395,
+            "movement_distance_squared": 395.0,
+            "number_of_captures": 395
+        },
+        {
+            "movement_distance_linear": 396,
+            "movement_distance_squared": 396.0,
+            "number_of_captures": 396
+        },
+        {
+            "movement_distance_linear": 396,
+            "movement_distance_squared": 396.0,
+            "number_of_captures": 396
+        }
+    ],
+    "success": true
+}

@@ -3,69 +3,142 @@
 #include <bits/stdc++.h>
 #include "library/io/env.cpp"
 #include "library/io/state.cpp"
-#include "library/io/testcase_seed.cpp"
 #include "library/generator/random.cpp"
 
-ProblemInstances generate_testcase(TestcaseSeed test)
+class ProblemInstanceGenerator
 {
-    init_xor128(test.seed);
-    ProblemInstances instances;
-    for (int i = 0; i < test.count; ++i)
+private:
+    int n;    // Array size (n x n)
+    double p; // Filling probability
+    ProblemType problem_type;
+    Xor128Generator rng;
+
+public:
+    ProblemInstanceGenerator(int array_size, double filling_probability, ProblemType type, unsigned int seed_value)
+        : n(array_size), p(filling_probability), problem_type(type), rng(seed_value)
+    {
+    }
+
+    ProblemInstance generate_testcase()
     {
         Environment start;
-        start.h = test.h;
-        start.w = test.w;
-        start.grid = vector<vector<int>>(test.h, vector<int>(test.w, 0));
-        REP(i, test.h)
-        {
-            REP(j, test.w)
-            {
-                start.grid[i][j] = xor128() % 2;
-            }
-        }
-        Environment target = start;
-        target.grid = vector<vector<int>>(test.h, vector<int>(test.w, 0));
+        start.h = n;
+        start.w = n;
+        start.grid = vector<vector<int>>(n, vector<int>(n, 0));
 
-        int atom_count = 0;
-        REP(i, test.h)
+        // Generate stochastic initial configuration with filling probability p
+        REP(i, n)
         {
-            REP(j, test.w)
+            REP(j, n)
             {
-                if (start.grid[i][j] == 1)
-                {
-                    atom_count++;
-                }
-            }
-        }
-        int small_grid_size = sqrt(atom_count);
-        // start.h x start.w の中心に small_grid_size x small_grid_size の正方形を作る
-        int start_x = (start.h - small_grid_size) / 2;
-        int start_y = (start.w - small_grid_size) / 2;
-        REP(i, small_grid_size)
-        {
-            REP(j, small_grid_size)
-            {
-                target.grid[start_x + i][start_y + j] = 1;
+                // Generate random value between 0 and 1, fill if < p
+                double rand_val = (double)(rng.next() % 10000) / 10000.0;
+                start.grid[i][j] = (rand_val < p) ? 1 : 0;
             }
         }
 
-        int counter = 0;
-        REP(i, test.h)
+        Environment target_for_arbitrary_reconfiguration;
+        target_for_arbitrary_reconfiguration.h = n;
+        target_for_arbitrary_reconfiguration.w = n;
+        target_for_arbitrary_reconfiguration.grid = vector<vector<int>>(n, vector<int>(n, 0));
+
+        if (problem_type == ProblemType::GRID_RECONFIGURATION)
         {
-            REP(j, test.w)
-            {
-                if (start.grid[i][j] == 1)
-                {
-                    counter++;
-                }
-                if (target.grid[i][j] == 1)
-                {
-                    counter--;
-                }
-            }
+            generate_grid_target(start, target_for_arbitrary_reconfiguration);
         }
-        assert(counter >= 0);
-        instances.instances.push_back({start, target});
+        else
+        {
+            generate_arbitrary_target(start, target_for_arbitrary_reconfiguration);
+        }
+
+        ProblemInstance instance;
+        instance.start = start;
+        instance.target_for_arbitrary_reconfiguration = target_for_arbitrary_reconfiguration;
+        instance.problem_type = problem_type;
+
+        return instance;
     }
-    return instances;
-}
+
+private:
+    void generate_grid_target(const Environment &start, Environment &target)
+    {
+        // Count total atoms in source configuration
+        int total_atoms = 0;
+        REP(i, n)
+        {
+            REP(j, n)
+            {
+                if (start.grid[i][j] == 1)
+                {
+                    total_atoms++;
+                }
+            }
+        }
+
+        // Calculate largest possible square grid size L
+        int L = (int)sqrt(total_atoms);
+
+        // Place L x L square grid at top-left corner (position (0,0))
+        REP(i, L)
+        {
+            REP(j, L)
+            {
+                target.grid[i][j] = 1;
+            }
+        }
+
+        // Verify atom count conservation
+        int source_count = 0, target_count = 0;
+        REP(i, n)
+        {
+            REP(j, n)
+            {
+                source_count += start.grid[i][j];
+                target_count += target.grid[i][j];
+            }
+        }
+        assert(target_count <= source_count);
+    }
+
+    void generate_arbitrary_target(const Environment &start, Environment &target)
+    {
+        // Create a list of all grid values (0s and 1s)
+        vector<int> grid_values;
+        REP(i, n)
+        {
+            REP(j, n)
+            {
+                grid_values.push_back(start.grid[i][j]);
+            }
+        }
+
+        // Shuffle the entire grid values using Fisher-Yates shuffle
+        for (int i = grid_values.size() - 1; i > 0; i--)
+        {
+            int j = rng.next() % (i + 1);
+            swap(grid_values[i], grid_values[j]);
+        }
+
+        // Place shuffled values back to target grid
+        int idx = 0;
+        REP(i, n)
+        {
+            REP(j, n)
+            {
+                target.grid[i][j] = grid_values[idx++];
+            }
+        }
+
+        // Verify atom count conservation
+        int source_count = 0, target_count = 0;
+        REP(i, n)
+        {
+            REP(j, n)
+            {
+                source_count += start.grid[i][j];
+                target_count += target.grid[i][j];
+            }
+        }
+        assert(source_count == target_count);
+    }
+};

@@ -1,0 +1,1 @@
+{"log_path":"./experiments/20250827/grid_tetris_44_44/log.json","analysis_path":"./experiments/20250827/grid_tetris_44_44/analysis.json","testcase":{"h":44,"w":44,"seed":998244353,"number_of_testcases":100,"problem_type":"grid_reconfiguration"},"algorithm":"tetris","validate_solution":true}

@@ -30,4 +30,4 @@ allow-direct-references = true
 packages = ["pythonsrc/atom_reconfigure"]
 
 [tool.rye.scripts]
-runner = { cmd = "python -m atom_reconfigure.entrypoint.entrypoint" }
+runner = { cmd = "python -m atom_reconfigure.entrypoint" }

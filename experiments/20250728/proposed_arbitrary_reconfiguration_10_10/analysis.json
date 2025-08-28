@@ -1,0 +1,57 @@
+{
+    "elapsed_cpu_time_seconds": 3.85e-05,
+    "elapsed_wall_time_seconds": 3.537220000000001e-05,
+    "scores_per_instance": [
+        {
+            "movement_distance_linear": 35,
+            "movement_distance_squared": 35.0,
+            "number_of_captures": 35
+        },
+        {
+            "movement_distance_linear": 35,
+            "movement_distance_squared": 35.0,
+            "number_of_captures": 35
+        },
+        {
+            "movement_distance_linear": 36,
+            "movement_distance_squared": 36.0,
+            "number_of_captures": 36
+        },
+        {
+            "movement_distance_linear": 36,
+            "movement_distance_squared": 36.0,
+            "number_of_captures": 36
+        },
+        {
+            "movement_distance_linear": 36,
+            "movement_distance_squared": 36.0,
+            "number_of_captures": 36
+        },
+        {
+            "movement_distance_linear": 36,
+            "movement_distance_squared": 36.0,
+            "number_of_captures": 36
+        },
+        {
+            "movement_distance_linear": 34,
+            "movement_distance_squared": 34.0,
+            "number_of_captures": 34
+        },
+        {
+            "movement_distance_linear": 35,
+            "movement_distance_squared": 35.0,
+            "number_of_captures": 35
+        },
+        {
+            "movement_distance_linear": 36,
+            "movement_distance_squared": 36.0,
+            "number_of_captures": 36
+        },
+        {
+            "movement_distance_linear": 36,
+            "movement_distance_squared": 36.0,
+            "number_of_captures": 36
+        }
+    ],
+    "success": true
+}

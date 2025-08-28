@@ -1,0 +1,13 @@
+{
+    "log_path": "./experiments/20250730/proposed_grid_reconfiguration_80_80/log.json",
+    "analysis_path": "./experiments/20250730/proposed_grid_reconfiguration_80_80/analysis.json",
+    "testcase": {
+        "h": 80,
+        "w": 80,
+        "seed": 998244353,
+        "number_of_testcases": 1000,
+        "problem_type": "grid_reconfiguration"
+    },
+    "algorithm": "proposed_grid_reconfiguration",
+    "validate_solution": true
+}

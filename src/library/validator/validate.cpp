@@ -91,7 +91,7 @@ bool validate(ProblemInstance problem, State solution)
     log.info(final_configuration);
     return false;
   }
-  else if (problem.problem_type == ProblemType::ARBITRARY_RECONFIGURATION)
+  else if (problem.problem_type == ProblemType::ARBITRARY_RECONFIGURATION || problem.problem_type == ProblemType::PART_RANDOM_ROWWISE_RECONFIGURATION || problem.problem_type == ProblemType::PART_GATHER_ROWWISE_RECONFIGURATION)
   {
     // Arbitrary Reconfiguration Type: match the target pattern exactly
 

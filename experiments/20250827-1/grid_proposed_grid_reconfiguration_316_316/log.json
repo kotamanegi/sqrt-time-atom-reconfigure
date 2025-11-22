@@ -1,0 +1,9 @@
+{"message":"Initialized config & logger.","timestamp":"2025-08-28T22:34:56Z","type":"info"}
+{"message":["Config",{"algorithm":"proposed_grid_reconfiguration","analysis_path":"./experiments/20250827-1/grid_proposed_grid_reconfiguration_316_316/analysis.json","log_path":"./experiments/20250827-1/grid_proposed_grid_reconfiguration_316_316/log.json","testcase":{"h":316,"number_of_testcases":100,"problem_type":"grid_reconfiguration","seed":998244353,"w":316},"validate_solution":false}],"timestamp":"2025-08-28T22:34:56Z","type":"info"}
+{"message":"Initializing ProblemInstanceGenerator...","timestamp":"2025-08-28T22:34:56Z","type":"info"}
+{"message":"Initialized ProblemInstanceGenerator.","timestamp":"2025-08-28T22:34:56Z","type":"info"}
+{"message":"Executing testcases...","timestamp":"2025-08-28T22:34:56Z","type":"info"}
+{"message":"Creating analysis info...","timestamp":"2025-08-28T22:35:01Z","type":"info"}
+{"message":"Finished executing testcases.","timestamp":"2025-08-28T22:35:01Z","type":"info"}
+{"message":"Outputting analysis...","timestamp":"2025-08-28T22:35:01Z","type":"info"}
+{"message":"Finished outputting analysis.","timestamp":"2025-08-28T22:35:01Z","type":"info"}

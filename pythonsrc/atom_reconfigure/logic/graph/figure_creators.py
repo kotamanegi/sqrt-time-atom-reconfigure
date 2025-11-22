@@ -182,9 +182,9 @@ def create_X_testsize_Y_execution_time_figure(data: list[ExperimentFile]) -> mat
     fig.tight_layout()
     return fig
 
-def create_X_atomcount_Y_breakeven_figure(data: list[ExperimentFile], evaluation_type: Literal['linear', 'squared']) -> matplotlib.figure.Figure:
+def create_X_atomcount_Y_breakeven_figure(data: list[ExperimentFile], problem_type: Literal['grid', 'arbitrary'], evaluation_type: Literal['linear', 'squared']) -> matplotlib.figure.Figure:
     # まず各手法の移動回数と原子数を抽出し、平均値を発見する
-    plot_config = ALGORITHM_CONFIGS['grid']
+    plot_config = ALGORITHM_CONFIGS[problem_type]
 
     # Xの値ごとにalgorithmごとの移動距離を抽出
     plot_info: dict[int, list[list[float]]] = {}
@@ -196,11 +196,18 @@ def create_X_atomcount_Y_breakeven_figure(data: list[ExperimentFile], evaluation
     X = plot_info[plot_config.algorithms[0]][0]
     VS_value = []
     for i in range(len(X)):
-        dist_diff = plot_info['proposed_grid_reconfiguration'][1][i] - plot_info['tetris'][1][i]
-        capture_diff = plot_info['tetris'][2][i] - plot_info['proposed_grid_reconfiguration'][2][i]
+        nameA = f'proposed_{problem_type}_reconfiguration'
+        nameB = f'{problem_type}_tetris'
+        dist_diff = plot_info[nameA][1][i] - plot_info[nameB][1][i]
+        capture_diff = plot_info[nameB][2][i] - plot_info[nameA][2][i]
         VS_value.append(dist_diff / capture_diff if capture_diff != 0 else 0)
 
     X = [x * x * 0.5 for x in X]  # 原子数に変換
+
+    with open("debug_breakeven.txt", "w") as f: 
+        f.write(str(plot_info))
+        f.write(str(X))
+        f.write(str(VS_value))
 
     fig: matplotlib.figure.Figure = formatter.figure()
     ax = fig.add_subplot(111)
@@ -418,6 +425,69 @@ def create_X_atomcount_Y_op_count_figure(data: list[ExperimentFile], problem_typ
     return fig
 
 
+def create_X_atomcount_Y_moved_atoms_figure(data: list[ExperimentFile], problem_type: Literal['grid', 'arbitrary']) -> matplotlib.figure.Figure:
+    """テストサイズ vs 移動した原子数のグラフを作成"""
+    formatter.set_default_fontsizes()
+    fig: matplotlib.figure.Figure = formatter.figure()
+    ax = fig.add_subplot(111)
+    
+    plot_config = ALGORITHM_CONFIGS[problem_type]
+    
+    for i, algorithm in enumerate(plot_config.algorithms):
+        X, Y = extract_data_points(data, algorithm, 'avg_moved_atoms')
+        X = [x * x * 0.5 for x in X]  # 原子数に変換
+
+        ax.plot(X, Y, 
+               label=plot_config.labels[i], 
+               marker=plot_config.markers[i], 
+               linestyle=plot_config.linestyles[i])
+    
+    ax.set_xlabel(r"Expected number of atoms")
+    ax.set_ylabel(r"Average number of moved atoms")
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    
+    minor_locator_x = ticker.LogLocator(subs=(2, 5), numticks=12)
+    ax.xaxis.set_minor_locator(minor_locator_x)
+    ax.grid(which='both', linestyle='--')
+    
+    ax.set_ylim(0, 500)
+    ax.set_xlim(20, 22000)
+    ax.legend()
+    fig.tight_layout()
+    return fig
+
+def create_X_atomcount_Y_avg_moved_distance_figure(data: list[ExperimentFile], problem_type: Literal['grid', 'arbitrary']) -> matplotlib.figure.Figure:
+    """テストサイズ vs 移動した原子数のグラフを作成"""
+    formatter.set_default_fontsizes()
+    fig: matplotlib.figure.Figure = formatter.figure()
+    ax = fig.add_subplot(111)
+    
+    plot_config = ALGORITHM_CONFIGS[problem_type]
+    
+    for i, algorithm in enumerate(plot_config.algorithms):
+        X, Y = extract_data_points(data, algorithm, 'avg_moved_distance')
+        X = [x * x * 0.5 for x in X]  # 原子数に変換
+
+        ax.plot(X, Y, 
+               label=plot_config.labels[i], 
+               marker=plot_config.markers[i], 
+               linestyle=plot_config.linestyles[i])
+    
+    ax.set_xlabel(r"Expected number of atoms")
+    ax.set_ylabel(r"Average moved distance")
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    
+    minor_locator_x = ticker.LogLocator(subs=(2, 5), numticks=12)
+    ax.xaxis.set_minor_locator(minor_locator_x)
+    ax.grid(which='both', linestyle='--')
+    
+    ax.set_ylim(0.5, 50)
+    ax.set_xlim(20, 22000)
+    ax.legend()
+    fig.tight_layout()
+    return fig
 
 
 def create_X_atomcount_Y_op_count_loglog_figure(data: list[ExperimentFile], problem_type: Literal['grid', 'arbitrary']) -> matplotlib.figure.Figure:
@@ -433,6 +503,7 @@ def create_X_atomcount_Y_op_count_loglog_figure(data: list[ExperimentFile], prob
     for i, algorithm in enumerate(plot_config.algorithms):
         X, Y = extract_data_points(data, algorithm, 'number_of_captures')
         X = [x * x * 0.5 for x in X]  # 原子数に変換
+        print(len(X))
 
         if i == 0:
             A = Y
@@ -462,3 +533,145 @@ def create_X_atomcount_Y_op_count_loglog_figure(data: list[ExperimentFile], prob
     fig.tight_layout()
     return fig
 
+
+def create_X_atomcount_Y_avg_moved_count_per_atom_figure(data: list[ExperimentFile], problem_type: Literal['grid', 'arbitrary']) -> matplotlib.figure.Figure:
+    """テストサイズ vs 原子あたりの平均移動回数のグラフを作成"""
+    formatter.set_default_fontsizes()
+    fig: matplotlib.figure.Figure = formatter.figure()
+    ax = fig.add_subplot(111)
+    
+    plot_config = ALGORITHM_CONFIGS[problem_type]
+    
+    for i, algorithm in enumerate(plot_config.algorithms):
+        X, Y = extract_data_points(data, algorithm, 'avg_moved_count_per_atom')
+        X = [x * x * 0.5 for x in X]  # 原子数に変換
+
+        ax.plot(X, Y, 
+               label=plot_config.labels[i], 
+               marker=plot_config.markers[i], 
+               linestyle=plot_config.linestyles[i])
+    
+    ax.set_xlabel(r"Expected number of atoms")
+    ax.set_ylabel(r"Average moved count per atom")
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    
+    minor_locator_x = ticker.LogLocator(subs=(2, 5), numticks=12)
+    ax.xaxis.set_minor_locator(minor_locator_x)
+    ax.grid(which='both', linestyle='--')
+    
+    ax.set_ylim(0.1, 100)
+    ax.set_xlim(20, 22000)
+    ax.legend()
+    fig.tight_layout()
+    return fig
+
+
+def create_X_atomcount_Y_travel_distance_row_wise_figure(data: list[ExperimentFile], problem_type: Literal['part_random_rowwise_reconfiguration', 'part_gather_rowwise_reconfiguration']) -> matplotlib.figure.Figure:
+    """テストサイズ vs 移動距離のグラフを作成"""
+    formatter.set_default_fontsizes()
+    fig: matplotlib.figure.Figure = formatter.figure()
+    ax = fig.add_subplot(111)
+    
+    plot_config = ALGORITHM_CONFIGS[problem_type]
+    
+    for i, algorithm in enumerate(plot_config.algorithms):
+        X, Y_linear = extract_data_points(data, algorithm, 'movement_distance_linear', problem_type=problem_type)
+        X = [x * x * 0.5 for x in X]  # 原子数に変換
+        _, Y_squared = extract_data_points(data, algorithm, 'movement_distance_squared', problem_type=problem_type)
+        if(Y_linear != Y_squared):
+            ax.plot(X, Y_linear, 
+               label=plot_config.labels[i] + ' (linear)', 
+               marker=plot_config.markers[i], 
+                color=plot_config.colors[i],
+               linestyle=plot_config.linestyles[i])
+            ax.plot(X, Y_squared, 
+                   label=plot_config.labels[i] + ' (squared)', 
+                   marker=plot_config.markers[i], 
+                   color=plot_config.colors[i],
+                   linestyle='dotted')
+        else:
+            ax.plot(X, Y_linear, 
+                   label=plot_config.labels[i], 
+                   marker=plot_config.markers[i], 
+                   color=plot_config.colors[i],
+                   linestyle=plot_config.linestyles[i])
+
+    ax.set_xlabel(r"Expected number of atoms")
+    ax.set_ylabel(r"Total travel distance")
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    
+    minor_locator_x = ticker.LogLocator(subs=(2, 5), numticks=12)
+    ax.xaxis.set_minor_locator(minor_locator_x)
+    ax.grid(which='both', linestyle='--')
+    
+    ax.set_ylim(0, 100000)
+    ax.set_xlim(20, 22000)
+    ax.legend()
+    fig.tight_layout()
+    return fig
+
+def create_X_atomcount_Y_success_rate_figure(data: list[ExperimentFile], problem_type: Literal['arbitrary', 'grid']) -> matplotlib.figure.Figure:
+    """テストサイズ vs 成功率のグラフを作成"""
+    formatter.set_default_fontsizes()
+    fig: matplotlib.figure.Figure = formatter.figure()
+    ax = fig.add_subplot(111)
+    
+    plot_config = ALGORITHM_CONFIGS[problem_type]
+    
+    for i, algorithm in enumerate(plot_config.algorithms):
+        X, Y = extract_success_rate_data_points(data, algorithm)
+        X = [x * x * 0.5 for x in X]  # 原子数に変換
+
+        ax.plot(X, Y, 
+               label=plot_config.labels[i], 
+               marker=plot_config.markers[i], 
+               linestyle=plot_config.linestyles[i])
+    
+    ax.set_xlabel(r"Expected number of atoms")
+    ax.set_ylabel(r"Success rate")
+    ax.set_xscale('log')
+    
+    minor_locator_x = ticker.LogLocator(subs=(2, 5), numticks=12)
+    ax.xaxis.set_minor_locator(minor_locator_x)
+    ax.grid(which='both', linestyle='--')
+    
+    ax.set_ylim(0.8, 1.01)
+    ax.set_xlim(20, 22000)
+    ax.legend()
+    fig.tight_layout()
+    return fig
+
+def create_X_atomcount_Y_avg_moved_count_per_atom_figure(data: list[ExperimentFile], problem_type: Literal['grid', 'arbitrary']) -> matplotlib.figure.Figure:
+    """テストサイズ vs 原子あたりの平均移動回数のグラフを作成"""
+    formatter.set_default_fontsizes()
+    fig: matplotlib.figure.Figure = formatter.figure()
+    ax = fig.add_subplot(111)
+    
+    plot_config = ALGORITHM_CONFIGS[problem_type]
+    
+    for i, algorithm in enumerate(plot_config.algorithms):
+        X, Y = extract_data_points(data, algorithm, 'avg_moved_count_per_atom')
+        X = [x * x * 0.5 for x in X]  # 原子数に変換
+
+        print(X, Y)
+        ax.plot(X, Y, 
+               label=plot_config.labels[i], 
+               marker=plot_config.markers[i], 
+               linestyle=plot_config.linestyles[i])
+    
+    ax.set_xlabel(r"Expected number of atoms")
+    ax.set_ylabel(r"Average moved count per atom")
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    
+    minor_locator_x = ticker.LogLocator(subs=(2, 5), numticks=12)
+    ax.xaxis.set_minor_locator(minor_locator_x)
+    ax.grid(which='both', linestyle='--')
+    
+    ax.set_ylim(0.1, 100)
+    ax.set_xlim(20, 22000)
+    ax.legend()
+    fig.tight_layout()
+    return fig

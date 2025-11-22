@@ -67,7 +67,7 @@ AnalysisInfo launch_solver(logger &log, ProblemInstanceGenerator &generator)
 
         try
         {
-            auto evaluation_result = evaluate(result);
+            auto evaluation_result = evaluate(result, testcase.start);
             if (config.validate_solution && evaluation_result.is_successful == true)
             {
                 bool isOk = validate(testcase, result);
@@ -107,16 +107,13 @@ AnalysisInfo launch_solver(logger &log, ProblemInstanceGenerator &generator)
 
 State execute_solver(Config &config, ProblemInstance testcase)
 {
-    if (config.algorithm == AlgorithmChoice::TETRIS)
+    if (config.algorithm == AlgorithmChoice::GRID_TETRIS)
     {
-        if (testcase.problem_type == ProblemType::GRID_RECONFIGURATION)
-        {
-            return tetris_solution(testcase);
-        }
-        else
-        {
-            return arbitrary_tetris_solution(testcase);
-        }
+        return tetris_solution(testcase);
+    }
+    if (config.algorithm == AlgorithmChoice::ARBITRARY_TETRIS)
+    {
+        return arbitrary_tetris_solution(testcase);
     }
     if (config.algorithm == AlgorithmChoice::PROPOSED_GRID_RECONFIGURATION)
     {
@@ -132,6 +129,18 @@ State execute_solver(Config &config, ProblemInstance testcase)
         {
             return HybridArbitraryReconfiguration(testcase.start.grid, testcase.target_for_arbitrary_reconfiguration.grid);
         }
+    }
+    if (config.algorithm == AlgorithmChoice::PROPOSED_PART_ROWWISE_ONLY)
+    {
+        return PartRowWiseReconfiguration(testcase.start.grid, testcase.target_for_arbitrary_reconfiguration.grid);
+    }
+    if (config.algorithm == AlgorithmChoice::TETRIS_ROWWISE_ONLY)
+    {
+        logger &log = logger::get_instance();
+        log.info("Executing solver...");
+        State hoge = row_by_row_rearrange(testcase.start, testcase.target_for_arbitrary_reconfiguration);
+        hoge.grid = testcase.target_for_arbitrary_reconfiguration.grid;
+        return hoge;
     }
     throw runtime_error("Invalid algorithm choice.");
 }

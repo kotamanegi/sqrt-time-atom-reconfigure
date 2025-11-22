@@ -1,0 +1,115 @@
+{"message":"Initialized config & logger.","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":["Config",{"algorithm":"proposed_arbitrary_reconfiguration","analysis_path":"experiments/2025-10-08/grid_proposed_arbitrary_reconfiguration_10_10/analysis.json","log_path":"experiments/2025-10-08/grid_proposed_arbitrary_reconfiguration_10_10/log.json","testcase":{"h":10,"number_of_testcases":100,"problem_type":"grid_reconfiguration","seed":998244353,"w":10},"validate_solution":true}],"timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Initializing ProblemInstanceGenerator...","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Initialized ProblemInstanceGenerator.","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Executing testcases...","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Two-step arbitrary reconfiguration failed: Two-step arbitrary reconfiguration failed. Cannot find a valid path.","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Two-step arbitrary reconfiguration failed: Two-step arbitrary reconfiguration failed. Cannot find a valid path.","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Two-step arbitrary reconfiguration failed: Two-step arbitrary reconfiguration failed. Cannot find a valid path.","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Two-step arbitrary reconfiguration failed: Two-step arbitrary reconfiguration failed. Cannot find a valid path.","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Two-step arbitrary reconfiguration failed: Two-step arbitrary reconfiguration failed. Cannot find a valid path.","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Two-step arbitrary reconfiguration failed: Two-step arbitrary reconfiguration failed. Cannot find a valid path.","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (0, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 6x6 defect-free square at (2, 2)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Grid reconfiguration validation successful: Found 7x7 defect-free square at (1, 1)","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Creating analysis info...","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Finished executing testcases.","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Outputting analysis...","timestamp":"2025-10-08T23:06:57Z","type":"info"}
+{"message":"Finished outputting analysis.","timestamp":"2025-10-08T23:06:57Z","type":"info"}

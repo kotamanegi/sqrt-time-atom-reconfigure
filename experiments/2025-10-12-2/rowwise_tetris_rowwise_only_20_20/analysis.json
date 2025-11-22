@@ -1,0 +1,907 @@
+{
+    "elapsed_cpu_time_seconds": 4.3890000000000015e-05,
+    "elapsed_wall_time_seconds": 4.287694999999999e-05,
+    "scores_per_instance": [
+        {
+            "avg_moved_atoms": 9.95,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.07035175879397,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 39.849095147326,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 8.85,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.2598870056497176,
+            "is_successful": true,
+            "movement_distance_linear": 84,
+            "movement_distance_squared": 40.35548598785415,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.55,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.0366492146596857,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 39.76268650524693,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.95,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.0684931506849313,
+            "is_successful": true,
+            "movement_distance_linear": 87,
+            "movement_distance_squared": 41.21630017136788,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.7,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.6682242990654206,
+            "is_successful": true,
+            "movement_distance_linear": 78,
+            "movement_distance_squared": 38.59926193830298,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.05,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.0199004975124377,
+            "is_successful": true,
+            "movement_distance_linear": 84,
+            "movement_distance_squared": 39.75169271239392,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.85,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.1370558375634516,
+            "is_successful": true,
+            "movement_distance_linear": 88,
+            "movement_distance_squared": 40.66992826757118,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.65,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.863849765258216,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 39.77212708585383,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.35,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8405797101449275,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 39.764201891566785,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.8,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.6805555555555556,
+            "is_successful": true,
+            "movement_distance_linear": 73,
+            "movement_distance_squared": 37.36670289472998,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.65,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8186528497409327,
+            "is_successful": true,
+            "movement_distance_linear": 72,
+            "movement_distance_squared": 37.04670920027496,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.1,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.886138613861386,
+            "is_successful": true,
+            "movement_distance_linear": 77,
+            "movement_distance_squared": 37.98425657884018,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.9,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.287878787878788,
+            "is_successful": true,
+            "movement_distance_linear": 88,
+            "movement_distance_squared": 40.716416531983825,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.75,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9435897435897436,
+            "is_successful": true,
+            "movement_distance_linear": 77,
+            "movement_distance_squared": 38.360016216662444,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.55,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8638743455497382,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 39.59728003414209,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.45,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.813397129186603,
+            "is_successful": true,
+            "movement_distance_linear": 77,
+            "movement_distance_squared": 38.30764523877395,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.75,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9813953488372094,
+            "is_successful": true,
+            "movement_distance_linear": 79,
+            "movement_distance_squared": 38.64779750640008,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.8,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.7448979591836735,
+            "is_successful": true,
+            "movement_distance_linear": 74,
+            "movement_distance_squared": 37.97417975816715,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 11.3,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.7079646017699115,
+            "is_successful": true,
+            "movement_distance_linear": 69,
+            "movement_distance_squared": 36.56653890541355,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.0,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.185,
+            "is_successful": true,
+            "movement_distance_linear": 81,
+            "movement_distance_squared": 39.37707316077446,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.1,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9455445544554455,
+            "is_successful": true,
+            "movement_distance_linear": 85,
+            "movement_distance_squared": 40.66788096388673,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.3,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.004854368932039,
+            "is_successful": true,
+            "movement_distance_linear": 85,
+            "movement_distance_squared": 40.872072549328436,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.65,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.1036269430051813,
+            "is_successful": true,
+            "movement_distance_linear": 89,
+            "movement_distance_squared": 41.34394271406554,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.85,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.649746192893401,
+            "is_successful": true,
+            "movement_distance_linear": 72,
+            "movement_distance_squared": 36.91052647387927,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.75,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.117948717948718,
+            "is_successful": true,
+            "movement_distance_linear": 104,
+            "movement_distance_squared": 45.05831305071388,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.15,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.748768472906404,
+            "is_successful": true,
+            "movement_distance_linear": 82,
+            "movement_distance_squared": 39.95503765700428,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.65,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.05699481865285,
+            "is_successful": true,
+            "movement_distance_linear": 88,
+            "movement_distance_squared": 40.88213757801418,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.85,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8064516129032258,
+            "is_successful": true,
+            "movement_distance_linear": 74,
+            "movement_distance_squared": 37.60984942568546,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 11.05,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.5565610859728507,
+            "is_successful": true,
+            "movement_distance_linear": 72,
+            "movement_distance_squared": 36.809184415406094,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.9,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8282828282828283,
+            "is_successful": true,
+            "movement_distance_linear": 81,
+            "movement_distance_squared": 39.7642621039373,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.5,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.0238095238095237,
+            "is_successful": true,
+            "movement_distance_linear": 87,
+            "movement_distance_squared": 40.99115565537245,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.05,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9253731343283582,
+            "is_successful": true,
+            "movement_distance_linear": 82,
+            "movement_distance_squared": 39.957019561165176,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.45,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.5358851674641147,
+            "is_successful": true,
+            "movement_distance_linear": 68,
+            "movement_distance_squared": 35.85928593644706,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.2,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.2745098039215685,
+            "is_successful": true,
+            "movement_distance_linear": 81,
+            "movement_distance_squared": 39.768857732269154,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.35,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.922705314009662,
+            "is_successful": true,
+            "movement_distance_linear": 76,
+            "movement_distance_squared": 37.98086161336143,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.45,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.142857142857143,
+            "is_successful": true,
+            "movement_distance_linear": 84,
+            "movement_distance_squared": 40.1271259833034,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.6,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.6354166666666667,
+            "is_successful": true,
+            "movement_distance_linear": 75,
+            "movement_distance_squared": 37.663024368165644,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.6,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.4375,
+            "is_successful": true,
+            "movement_distance_linear": 92,
+            "movement_distance_squared": 41.85942596627423,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.8,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.7346938775510203,
+            "is_successful": true,
+            "movement_distance_linear": 71,
+            "movement_distance_squared": 37.21693441373447,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.3,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8883495145631068,
+            "is_successful": true,
+            "movement_distance_linear": 80,
+            "movement_distance_squared": 39.124057384737434,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.25,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9560975609756097,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 39.82422215450171,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.3,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.0728155339805827,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 39.85990574873129,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.3,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8009708737864079,
+            "is_successful": true,
+            "movement_distance_linear": 79,
+            "movement_distance_squared": 38.51109450608584,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.55,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.6113744075829384,
+            "is_successful": true,
+            "movement_distance_linear": 70,
+            "movement_distance_squared": 36.71948995342306,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 8.85,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.7457627118644066,
+            "is_successful": true,
+            "movement_distance_linear": 107,
+            "movement_distance_squared": 45.01691939935912,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.3,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.2427184466019416,
+            "is_successful": true,
+            "movement_distance_linear": 88,
+            "movement_distance_squared": 40.74692772611678,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.7,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.0670103092783507,
+            "is_successful": true,
+            "movement_distance_linear": 87,
+            "movement_distance_squared": 40.87326838930829,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.2,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9607843137254901,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 40.160473651350316,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.4,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.4903846153846154,
+            "is_successful": true,
+            "movement_distance_linear": 67,
+            "movement_distance_squared": 35.367724189611486,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.55,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.990521327014218,
+            "is_successful": true,
+            "movement_distance_linear": 79,
+            "movement_distance_squared": 38.73685090544376,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.35,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.821256038647343,
+            "is_successful": true,
+            "movement_distance_linear": 76,
+            "movement_distance_squared": 38.051413974181585,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.4,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.6586538461538463,
+            "is_successful": true,
+            "movement_distance_linear": 72,
+            "movement_distance_squared": 36.86381616525536,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.3,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.6796116504854368,
+            "is_successful": true,
+            "movement_distance_linear": 70,
+            "movement_distance_squared": 36.39847014121328,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.9,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.4724770642201834,
+            "is_successful": true,
+            "movement_distance_linear": 67,
+            "movement_distance_squared": 35.54937388553833,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.1,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.478021978021978,
+            "is_successful": true,
+            "movement_distance_linear": 97,
+            "movement_distance_squared": 43.04646951098104,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.4,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.3085106382978724,
+            "is_successful": true,
+            "movement_distance_linear": 93,
+            "movement_distance_squared": 42.75757542586976,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.6,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.990566037735849,
+            "is_successful": true,
+            "movement_distance_linear": 78,
+            "movement_distance_squared": 38.30413630484716,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.45,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.6613756613756614,
+            "is_successful": true,
+            "movement_distance_linear": 76,
+            "movement_distance_squared": 38.15582945409399,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.75,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.0974358974358975,
+            "is_successful": true,
+            "movement_distance_linear": 85,
+            "movement_distance_squared": 39.845971159262795,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.5,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9789473684210526,
+            "is_successful": true,
+            "movement_distance_linear": 78,
+            "movement_distance_squared": 38.66777181831195,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.7,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.2422680412371134,
+            "is_successful": true,
+            "movement_distance_linear": 102,
+            "movement_distance_squared": 44.382832151103926,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.65,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.932642487046632,
+            "is_successful": true,
+            "movement_distance_linear": 78,
+            "movement_distance_squared": 38.60072356854531,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.8,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.0694444444444446,
+            "is_successful": true,
+            "movement_distance_linear": 82,
+            "movement_distance_squared": 39.70622574286277,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.3,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9271844660194175,
+            "is_successful": true,
+            "movement_distance_linear": 85,
+            "movement_distance_squared": 40.0447204755413,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.45,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.755980861244019,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 39.63369630075498,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.0,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.78,
+            "is_successful": true,
+            "movement_distance_linear": 71,
+            "movement_distance_squared": 36.94898039843009,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.7,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8691588785046729,
+            "is_successful": true,
+            "movement_distance_linear": 69,
+            "movement_distance_squared": 36.621066332561284,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.4,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8563829787234043,
+            "is_successful": true,
+            "movement_distance_linear": 84,
+            "movement_distance_squared": 40.279491357870775,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.5,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.831578947368421,
+            "is_successful": true,
+            "movement_distance_linear": 84,
+            "movement_distance_squared": 40.30311500996565,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.45,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8564593301435406,
+            "is_successful": true,
+            "movement_distance_linear": 73,
+            "movement_distance_squared": 37.23946665750284,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.0,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.12,
+            "is_successful": true,
+            "movement_distance_linear": 78,
+            "movement_distance_squared": 38.54071012618315,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.75,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.0,
+            "is_successful": true,
+            "movement_distance_linear": 84,
+            "movement_distance_squared": 39.843308866167355,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.5,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.936842105263158,
+            "is_successful": true,
+            "movement_distance_linear": 81,
+            "movement_distance_squared": 39.27575920096936,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.85,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.6446700507614214,
+            "is_successful": true,
+            "movement_distance_linear": 75,
+            "movement_distance_squared": 37.635678204915855,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.1,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.613861386138614,
+            "is_successful": true,
+            "movement_distance_linear": 73,
+            "movement_distance_squared": 37.42366950095033,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.0,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.238888888888889,
+            "is_successful": true,
+            "movement_distance_linear": 98,
+            "movement_distance_squared": 43.00570731535653,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.4,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9807692307692308,
+            "is_successful": true,
+            "movement_distance_linear": 86,
+            "movement_distance_squared": 40.882149370001464,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.2,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8970588235294117,
+            "is_successful": true,
+            "movement_distance_linear": 88,
+            "movement_distance_squared": 40.987760689893705,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.35,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.122994652406417,
+            "is_successful": true,
+            "movement_distance_linear": 85,
+            "movement_distance_squared": 40.21494768670033,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.45,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.784688995215311,
+            "is_successful": true,
+            "movement_distance_linear": 82,
+            "movement_distance_squared": 39.17297800764993,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.1,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.5445544554455446,
+            "is_successful": true,
+            "movement_distance_linear": 98,
+            "movement_distance_squared": 43.58237953928932,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.05,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8756218905472637,
+            "is_successful": true,
+            "movement_distance_linear": 83,
+            "movement_distance_squared": 39.69172783895623,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.75,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.394871794871795,
+            "is_successful": true,
+            "movement_distance_linear": 94,
+            "movement_distance_squared": 42.50843221299039,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.75,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9692307692307693,
+            "is_successful": true,
+            "movement_distance_linear": 88,
+            "movement_distance_squared": 41.13402505983568,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.6,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8867924528301887,
+            "is_successful": true,
+            "movement_distance_linear": 85,
+            "movement_distance_squared": 39.733462760537776,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.1,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.5247524752475248,
+            "is_successful": true,
+            "movement_distance_linear": 97,
+            "movement_distance_squared": 43.45423115275545,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.15,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8866995073891626,
+            "is_successful": true,
+            "movement_distance_linear": 82,
+            "movement_distance_squared": 38.78006499339846,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.5,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.7047619047619047,
+            "is_successful": true,
+            "movement_distance_linear": 70,
+            "movement_distance_squared": 36.844569741390956,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.95,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8391959798994975,
+            "is_successful": true,
+            "movement_distance_linear": 77,
+            "movement_distance_squared": 37.96035431427344,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.8,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.1479591836734695,
+            "is_successful": true,
+            "movement_distance_linear": 89,
+            "movement_distance_squared": 41.24432844037698,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.7,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9329896907216495,
+            "is_successful": true,
+            "movement_distance_linear": 79,
+            "movement_distance_squared": 38.83992554413463,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 8.95,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.111731843575419,
+            "is_successful": true,
+            "movement_distance_linear": 78,
+            "movement_distance_squared": 38.99144910074391,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.75,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.246153846153846,
+            "is_successful": true,
+            "movement_distance_linear": 92,
+            "movement_distance_squared": 41.92519892288415,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.7,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.855140186915888,
+            "is_successful": true,
+            "movement_distance_linear": 82,
+            "movement_distance_squared": 39.442920747687985,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.55,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.026178010471204,
+            "is_successful": true,
+            "movement_distance_linear": 84,
+            "movement_distance_squared": 40.09670639861439,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.55,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.1518324607329844,
+            "is_successful": true,
+            "movement_distance_linear": 93,
+            "movement_distance_squared": 42.43725043267689,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.05,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 2.1049723756906076,
+            "is_successful": true,
+            "movement_distance_linear": 85,
+            "movement_distance_squared": 40.59155396535394,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.5,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.9263157894736842,
+            "is_successful": true,
+            "movement_distance_linear": 78,
+            "movement_distance_squared": 39.160473651350316,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 10.0,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.905,
+            "is_successful": true,
+            "movement_distance_linear": 80,
+            "movement_distance_squared": 38.77094395913158,
+            "number_of_captures": 20
+        },
+        {
+            "avg_moved_atoms": 9.65,
+            "avg_moved_count_per_atom": 1.0,
+            "avg_moved_distance": 1.8186528497409327,
+            "is_successful": true,
+            "movement_distance_linear": 78,
+            "movement_distance_squared": 38.75622294120222,
+            "number_of_captures": 20
+        }
+    ],
+    "success": true
+}

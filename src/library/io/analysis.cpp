@@ -11,6 +11,9 @@ typedef struct SolutionEvaluationResult
     int number_of_captures;
     int movement_distance_linear;
     double movement_distance_squared;
+    double avg_moved_atoms;
+    double avg_moved_distance;
+    double avg_moved_count_per_atom;
 } SolutionEvaluationResult;
 
 typedef struct AnalysisInfo
@@ -27,6 +30,9 @@ void from_json(const json &j, SolutionEvaluationResult &result)
     j.at("number_of_captures").get_to(result.number_of_captures);
     j.at("movement_distance_linear").get_to(result.movement_distance_linear);
     j.at("movement_distance_squared").get_to(result.movement_distance_squared);
+    j.at("avg_moved_atoms").get_to(result.avg_moved_atoms);
+    j.at("avg_moved_distance").get_to(result.avg_moved_distance);
+    j.at("avg_moved_count_per_atom").get_to(result.avg_moved_count_per_atom);
 }
 
 void to_json(json &j, const SolutionEvaluationResult &result)
@@ -35,7 +41,10 @@ void to_json(json &j, const SolutionEvaluationResult &result)
         {"is_successful", result.is_successful},
         {"movement_distance_linear", result.movement_distance_linear},
         {"movement_distance_squared", result.movement_distance_squared},
-        {"number_of_captures", result.number_of_captures}};
+        {"number_of_captures", result.number_of_captures},
+        {"avg_moved_atoms", result.avg_moved_atoms},
+        {"avg_moved_distance", result.avg_moved_distance},
+        {"avg_moved_count_per_atom", result.avg_moved_count_per_atom}};
 }
 
 void from_json(const json &j, AnalysisInfo &info)

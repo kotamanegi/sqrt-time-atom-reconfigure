@@ -1,0 +1,1 @@
+{"log_path":"./experiments/2025-10-12/arbitrary_arbitrary_tetris_63_63/log.json","analysis_path":"./experiments/2025-10-12/arbitrary_arbitrary_tetris_63_63/analysis.json","testcase":{"h":63,"w":63,"seed":998244353,"number_of_testcases":100,"problem_type":"arbitrary_reconfiguration"},"algorithm":"arbitrary_tetris","validate_solution":true}

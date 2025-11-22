@@ -34,7 +34,8 @@ def create_configures(path: str):
     print(f"[bold green]Creating configures...[/bold green]")
 
     # Grid Reconfiguration
-    number_of_atoms = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
+    # number_of_atoms = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
+    number_of_atoms = [50, 100, 200, 500, 1000, 2000, 5000, 10000]  # テスト用に少なめに
     testcaselist = []
     for atom_count in number_of_atoms:
         expected_l = math.sqrt(atom_count * 2)
@@ -49,7 +50,8 @@ def create_configures(path: str):
         testcaselist.append(testcase)
 
     # アルゴリズム名をAlgorithmChoice enumに合わせる
-    algorithms = [AlgorithmChoice.TETRIS, AlgorithmChoice.PROPOSED_GRID_RECONFIGURATION, AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION]  # [AlgorithmChoice.TETRIS, など他のアルゴリズムも追加可能]
+    # Grid Reconfiguration
+    algorithms = [AlgorithmChoice.GRID_TETRIS, AlgorithmChoice.PROPOSED_GRID_RECONFIGURATION, AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION]  # [AlgorithmChoice.TETRIS, など他のアルゴリズムも追加可能]
     for algorithm in algorithms:
         for testcase in testcaselist:
             new_path = os.path.join(path, f"grid_{algorithm.value}_{testcase.h}_{testcase.w}")
@@ -77,10 +79,66 @@ def create_configures(path: str):
         testcaselist.append(testcase)
     
     # Arbitrary Reconfiguration
-    algorithms = [AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION, AlgorithmChoice.TETRIS]
+    algorithms = [AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION, AlgorithmChoice.ARBITRARY_TETRIS]
     for algorithm in algorithms:
         for testcase in testcaselist:
             new_path = os.path.join(path, f"arbitrary_{algorithm.value}_{testcase.h}_{testcase.w}")
+            config = Config(
+                log_path=os.path.join(new_path, "log.json"),
+                analysis_path=os.path.join(new_path, "analysis.json"),
+                testcase=testcase,
+                algorithm=algorithm,
+                validate_solution=testcase.h < 100,
+            )
+            os.makedirs(new_path, exist_ok=True)
+            with open(new_path + "/config.json", "w") as f:
+                f.write(config.model_dump_json())
+    
+    testcaselist = []
+    for atom_count in number_of_atoms:
+        expected_l = math.sqrt(atom_count * 2)
+        testcase = TestcaseGenerationSeed(
+            h=int(expected_l), 
+            w=int(expected_l), 
+            number_of_testcases=100, 
+            seed=998244353,
+            problem_type=ProblemType.PART_RANDOM_ROWWISE_RECONFIGURATION
+        )
+        testcaselist.append(testcase)
+
+    # Row-wise Reconfiguration only
+    algorithms = [AlgorithmChoice.PROPOSED_PART_ROWWISE_ONLY, AlgorithmChoice.TETRIS_ROWWISE_ONLY]
+    for algorithm in algorithms:
+        for testcase in testcaselist:
+            new_path = os.path.join(path, f"random_rowwise_{algorithm.value}_{testcase.h}_{testcase.w}")
+            config = Config(
+                log_path=os.path.join(new_path, "log.json"),
+                analysis_path=os.path.join(new_path, "analysis.json"),
+                testcase=testcase,
+                algorithm=algorithm,
+                validate_solution=testcase.h < 100,
+            )
+            os.makedirs(new_path, exist_ok=True)
+            with open(new_path + "/config.json", "w") as f:
+                f.write(config.model_dump_json())
+    
+    testcaselist = []
+    for atom_count in number_of_atoms:
+        expected_l = math.sqrt(atom_count * 2)
+        testcase = TestcaseGenerationSeed(
+            h=int(expected_l), 
+            w=int(expected_l), 
+            number_of_testcases=100, 
+            seed=998244353,
+            problem_type=ProblemType.PART_GATHER_ROWWISE_RECONFIGURATION
+        )
+        testcaselist.append(testcase)
+    
+    # gather Reconfiguration only
+    algorithms = [AlgorithmChoice.PROPOSED_PART_ROWWISE_ONLY, AlgorithmChoice.TETRIS_ROWWISE_ONLY]
+    for algorithm in algorithms:
+        for testcase in testcaselist:
+            new_path = os.path.join(path, f"gather_rowwise_{algorithm.value}_{testcase.h}_{testcase.w}")
             config = Config(
                 log_path=os.path.join(new_path, "log.json"),
                 analysis_path=os.path.join(new_path, "analysis.json"),

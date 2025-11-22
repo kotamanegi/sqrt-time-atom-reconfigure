@@ -190,3 +190,13 @@ void PartialColumnWiseReconfiguration(State &source_state, vector<vector<int>> t
     InverseUpAlignment(source_state, partial_target_grid);
     return;
 }
+
+State PartRowWiseReconfiguration(vector<vector<int>> start_grid, vector<vector<int>> target_grid)
+{
+    State state{vector<Move>(), start_grid};
+    int h = start_grid.size();
+    int w = start_grid[0].size();
+
+    RowWiseReconfiguration(state, target_grid);
+    return state;
+}

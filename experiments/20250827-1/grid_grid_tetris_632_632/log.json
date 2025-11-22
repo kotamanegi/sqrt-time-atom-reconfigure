@@ -1,0 +1,9 @@
+{"message":"Initialized config & logger.","timestamp":"2025-08-28T22:38:40Z","type":"info"}
+{"message":["Config",{"algorithm":"grid_tetris","analysis_path":"./experiments/20250827-1/grid_grid_tetris_632_632/analysis.json","log_path":"./experiments/20250827-1/grid_grid_tetris_632_632/log.json","testcase":{"h":632,"number_of_testcases":100,"problem_type":"grid_reconfiguration","seed":998244353,"w":632},"validate_solution":false}],"timestamp":"2025-08-28T22:38:40Z","type":"info"}
+{"message":"Initializing ProblemInstanceGenerator...","timestamp":"2025-08-28T22:38:40Z","type":"info"}
+{"message":"Initialized ProblemInstanceGenerator.","timestamp":"2025-08-28T22:38:40Z","type":"info"}
+{"message":"Executing testcases...","timestamp":"2025-08-28T22:38:40Z","type":"info"}
+{"message":"Creating analysis info...","timestamp":"2025-08-28T22:38:40Z","type":"info"}
+{"message":"Finished executing testcases.","timestamp":"2025-08-28T22:38:40Z","type":"info"}
+{"message":"Outputting analysis...","timestamp":"2025-08-28T22:38:40Z","type":"info"}
+{"message":"Finished outputting analysis.","timestamp":"2025-08-28T22:38:40Z","type":"info"}

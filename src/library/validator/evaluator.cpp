@@ -6,7 +6,7 @@
 #include "library/io/analysis.cpp"
 #include "library/logger/logger.cpp"
 
-SolutionEvaluationResult evaluate(State s)
+SolutionEvaluationResult evaluate(State s, Environment env)
 {
     logger &log = logger::get_instance();
     if (s.placement.empty())
@@ -19,7 +19,12 @@ SolutionEvaluationResult evaluate(State s)
     result.number_of_captures = 0;
     result.movement_distance_linear = 0;
     result.movement_distance_squared = 0.0;
+    result.avg_moved_atoms = 0.0;
+    result.avg_moved_distance = 0.0;
+    result.avg_moved_count_per_atom = 0.0;
     result.is_successful = true;
+
+    vector<vector<int>> grid = env.grid;
 
     // Process each move in the placement sequence
     for (const Move &move : s.placement)
@@ -54,6 +59,45 @@ SolutionEvaluationResult evaluate(State s)
 
         result.movement_distance_linear += max_linear_distance;
         result.movement_distance_squared += sqrt(max_squared_distance);
+
+        // reflect moves.
+        int h = grid.size();
+        int w = grid[0].size();
+
+        vector<vector<int>> new_grid(h, vector<int>(w, 0));
+        for (int i = 0; i < move.old_row.size(); ++i)
+        {
+            for (int j = 0; j < move.old_col.size(); ++j)
+            {
+                if (grid[move.old_row[i]][move.old_col[j]] == 1)
+                {
+                    result.avg_moved_count_per_atom += 1.0;
+                    result.avg_moved_atoms += 1.0;
+                    result.avg_moved_distance += sqrt((move.new_row[i] - move.old_row[i]) * (move.new_row[i] - move.old_row[i]) + (move.new_col[j] - move.old_col[j]) * (move.new_col[j] - move.old_col[j]));
+                }
+                new_grid[move.new_row[i]][move.new_col[j]] += grid[move.old_row[i]][move.old_col[j]];
+                grid[move.old_row[i]][move.old_col[j]] = 0;
+            }
+        }
+        for (int i = 0; i < grid.size(); ++i)
+        {
+            for (int j = 0; j < grid[0].size(); ++j)
+            {
+                grid[i][j] += new_grid[i][j];
+            }
+        }
     }
+    int number_of_atoms = 0;
+    for (const auto &row : s.grid)
+    {
+        for (const auto &cell : row)
+        {
+            if (cell == 1)
+                number_of_atoms++;
+        }
+    }
+    result.avg_moved_count_per_atom /= number_of_atoms;
+    result.avg_moved_atoms /= result.number_of_captures;
+    result.avg_moved_distance /= number_of_atoms;
     return result;
 }

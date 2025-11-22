@@ -46,9 +46,21 @@ public:
         {
             generate_grid_target(start, target_for_arbitrary_reconfiguration);
         }
-        else
+        else if (problem_type == ProblemType::ARBITRARY_RECONFIGURATION)
         {
             generate_arbitrary_target(start, target_for_arbitrary_reconfiguration);
+        }
+        else if (problem_type == ProblemType::PART_RANDOM_ROWWISE_RECONFIGURATION)
+        {
+            generate_rowwise_reconfiguration_target(start, target_for_arbitrary_reconfiguration, false);
+        }
+        else if (problem_type == ProblemType::PART_GATHER_ROWWISE_RECONFIGURATION)
+        {
+            generate_rowwise_reconfiguration_target(start, target_for_arbitrary_reconfiguration, true);
+        }
+        else
+        {
+            throw std::invalid_argument("Invalid problem type specified.");
         }
 
         ProblemInstance instance;
@@ -140,5 +152,61 @@ private:
             }
         }
         assert(source_count == target_count);
+    }
+    void generate_rowwise_reconfiguration_target(const Environment &start, Environment &target, bool gather)
+    {
+        // Create target grid by sorting each row of the start grid
+        REP(i, n)
+        {
+            if (gather == false)
+            {
+                REP(j, n)
+                {
+                    target.grid[i][j] = start.grid[i][j];
+                }
+                REP(j, n - 1)
+                {
+                    int r = rng.next() % (n - 1 - j);
+                    swap(target.grid[i][j], target.grid[i][j + r + 1]);
+                }
+            }
+            else
+            {
+                int counter_atom = 0;
+                REP(j, n)
+                {
+                    counter_atom += start.grid[i][j];
+                }
+                int l = n / 2 - 1;
+                int r = n / 2;
+                while (counter_atom > 0)
+                {
+                    if (l >= 0)
+                    {
+                        target.grid[i][l] = 1;
+                        counter_atom--;
+                        l--;
+                    }
+                    if (counter_atom > 0 && r < n)
+                    {
+                        target.grid[i][r] = 1;
+                        counter_atom--;
+                        r++;
+                    }
+                }
+            }
+        }
+
+        // Verify atom count conservation
+        int source_count = 0, target_count = 0;
+        REP(i, n)
+        {
+            REP(j, n)
+            {
+                source_count += start.grid[i][j];
+                target_count += target.grid[i][j];
+            }
+            assert(source_count == target_count);
+        }
     }
 };

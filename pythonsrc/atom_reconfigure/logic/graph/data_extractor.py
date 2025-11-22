@@ -6,11 +6,13 @@ from ..data_loader import calculate_average_score
 
 
 def extract_data_points(data: list[ExperimentFile], algorithm: str, 
-                       score_type: str, x_transform: Optional[Callable] = None) -> tuple[list, list]:
+                       score_type: str, x_transform: Optional[Callable] = None, problem_type: Optional[str] = None) -> tuple[list, list]:
     """実験データからプロット用のデータポイントを抽出"""
     testcase_size_to_score = []
     for exp in data:
         if exp.config.algorithm != algorithm:
+            continue
+        if problem_type != None and exp.config.testcase.problem_type != problem_type:
             continue
         score = calculate_average_score(exp, score_type)
         if score == 0:
@@ -26,22 +28,24 @@ def extract_data_points(data: list[ExperimentFile], algorithm: str,
     return X, Y
 
 
-def extract_success_rate_data_points(data: list[ExperimentFile], algorithm: str) -> tuple[list, list]:
+def extract_success_rate_data_points(data: list[ExperimentFile], algorithm: str, problem_type: Optional[str] = None) -> tuple[list, list]:
     """成功率データを抽出する専用関数"""
     testcase_size_to_score = []
     for exp in data:
         if exp.config.algorithm != algorithm:
             continue
+        if problem_type != None and exp.config.testcase.problem_type != problem_type:
+            continue
         score = 0
         count = 0
         for single in exp.analysis.scores_per_instance:
             count += 1
-            if single.success:
+            if single.is_successful:
                 score += 1
         if count == 0:
             continue
         score /= count
-        testcase_size_to_score.append((exp.testcase.h, score))
+        testcase_size_to_score.append((exp.config.testcase.h, score))
     
     testcase_size_to_score.sort(key=lambda x: x[0])
     X = [x[0] for x in testcase_size_to_score]

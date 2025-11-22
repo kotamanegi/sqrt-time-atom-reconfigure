@@ -10,6 +10,13 @@ using namespace std;
 
 State row_by_row_rearrange(Environment start, Environment target)
 {
+    logger &logging = logger::get_instance();
+    if (start.h != target.h || start.w != target.w)
+    {
+        logging.error("Start and target environment size mismatch in row_by_row_rearrange");
+        throw runtime_error("Start and target environment size mismatch in row_by_row_rearrange");
+    }
+    assert(start.h == start.grid.size() && start.w == start.grid[0].size());
     vector<Move> moves;
     for (int row = 0; row < start.h; ++row)
     {

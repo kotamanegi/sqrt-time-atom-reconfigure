@@ -1,6 +1,0 @@
-#!/usr/bin/env -S uv run --script
-
-import atom_reconfigure.entrypoint.app as app
-
-if __name__ == "__main__":
-    app()

@@ -11,6 +11,7 @@ dependencies = [
     "pydantic>=2.10.4",
     "matplotlib>=3.10.0",
     "rsmf>=0.2.1",
+    "pandas>=2.3.3",
 ]
 readme = "README.md"
 requires-python = ">= 3.12"

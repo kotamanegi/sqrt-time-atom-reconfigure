@@ -46,9 +46,5 @@ State hungarian_solution(ProblemInstance problem)
     }
 
     State result;
-    REP(i, n)
-    {
-    }
-
     return result;
 }

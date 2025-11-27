@@ -1,0 +1,5 @@
+{"message":"Initialized config & logger.","timestamp":"2025-11-23T08:24:09Z","type":"info"}
+{"message":["Config",{"algorithm":"proposed_arbitrary_reconfiguration","analysis_path":"./experiments/2025-11-23/001000_arbitrary_proposed_arbitrary_reconfiguration_1000_1000/analysis.json","log_path":"./experiments/2025-11-23/001000_arbitrary_proposed_arbitrary_reconfiguration_1000_1000/log.json","testcase":{"h":1000,"number_of_testcases":10000,"problem_type":"arbitrary_reconfiguration","seed":998244353,"w":1000},"validate_solution":false}],"timestamp":"2025-11-23T08:24:09Z","type":"info"}
+{"message":"Initializing ProblemInstanceGenerator...","timestamp":"2025-11-23T08:24:09Z","type":"info"}
+{"message":"Initialized ProblemInstanceGenerator.","timestamp":"2025-11-23T08:24:09Z","type":"info"}
+{"message":"Executing testcases...","timestamp":"2025-11-23T08:24:09Z","type":"info"}

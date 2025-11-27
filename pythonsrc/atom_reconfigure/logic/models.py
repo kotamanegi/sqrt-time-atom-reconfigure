@@ -43,6 +43,22 @@ class SingleEvaluation(BaseModel):
     avg_moved_distance: float
     avg_moved_count_per_atom: float
 
+class ExperimentResultRow(BaseModel):
+    algorithm: AlgorithmChoice
+    problem_type: ProblemType
+    problem_size_h: int
+    problem_size_w: int
+    validate_solution: bool
+    elapsed_wall_time_seconds: float
+    elapsed_cpu_time_seconds: float
+    is_successful: bool
+    number_of_captures: int
+    movement_distance_linear: int
+    movement_distance_squared: float
+    avg_moved_atoms: float
+    avg_moved_distance: float
+    avg_moved_count_per_atom: float
+
 
 class Analysis(BaseModel):
     success: bool

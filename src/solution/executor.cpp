@@ -10,6 +10,7 @@
 #include "solution/tetris/original_tetris_rearrange.cpp"
 #include "solution/tetris/arbitrary_refined_tetris.cpp"
 #include "solution/proposed/problem_solving/grid_reconfiguration.cpp"
+#include "solution/hungarian/hungarian.cpp"
 #include <chrono>
 #include <ctime>
 
@@ -141,6 +142,10 @@ State execute_solver(Config &config, ProblemInstance testcase)
         State hoge = row_by_row_rearrange(testcase.start, testcase.target_for_arbitrary_reconfiguration);
         hoge.grid = testcase.target_for_arbitrary_reconfiguration.grid;
         return hoge;
+    }
+    if (config.algorithm == AlgorithmChoice::HUNGARIAN)
+    {
+        return hungarian_solution(testcase);
     }
     throw runtime_error("Invalid algorithm choice.");
 }

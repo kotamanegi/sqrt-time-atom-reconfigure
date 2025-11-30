@@ -64,7 +64,7 @@ def create_configures(path: str):
 
     # アルゴリズム名をAlgorithmChoice enumに合わせる
     # Grid Reconfiguration
-    algorithms = [AlgorithmChoice.GRID_TETRIS, AlgorithmChoice.PROPOSED_GRID_RECONFIGURATION, AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION]  # [AlgorithmChoice.TETRIS, など他のアルゴリズムも追加可能]
+    algorithms = [AlgorithmChoice.GRID_TETRIS, AlgorithmChoice.PROPOSED_GRID_RECONFIGURATION, AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION, AlgorithmChoice.HUNGARIAN]  # [AlgorithmChoice.TETRIS, など他のアルゴリズムも追加可能]
     for algorithm in algorithms:
         for testcase in testcaselist:
             new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_grid_{algorithm.value}_{testcase.h}_{testcase.w}")
@@ -92,7 +92,7 @@ def create_configures(path: str):
         testcaselist.append(testcase)
     
     # Arbitrary Reconfiguration
-    algorithms = [AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION, AlgorithmChoice.ARBITRARY_TETRIS]
+    algorithms = [AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION, AlgorithmChoice.ARBITRARY_TETRIS, AlgorithmChoice.HUNGARIAN]
     for algorithm in algorithms:
         for testcase in testcaselist:
             new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_arbitrary_{algorithm.value}_{testcase.h}_{testcase.w}")

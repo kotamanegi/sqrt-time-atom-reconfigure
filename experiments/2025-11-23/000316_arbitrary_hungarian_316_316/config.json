@@ -1,0 +1,1 @@
+{"log_path":"experiments/2025-11-23/000316_arbitrary_hungarian_316_316/log.json","analysis_path":"experiments/2025-11-23/000316_arbitrary_hungarian_316_316/analysis.json","testcase":{"h":316,"w":316,"seed":998244353,"number_of_testcases":10000,"problem_type":"arbitrary_reconfiguration"},"algorithm":"hungarian","validate_solution":false}

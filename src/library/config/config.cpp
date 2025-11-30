@@ -18,7 +18,8 @@ enum AlgorithmChoice
     PROPOSED_ARBITRARY_RECONFIGURATION,
     PROPOSED_GRID_RECONFIGURATION,
     PROPOSED_PART_ROWWISE_ONLY,
-    TETRIS_ROWWISE_ONLY
+    TETRIS_ROWWISE_ONLY,
+    HUNGARIAN
 };
 
 // map TaskState values to JSON as strings
@@ -28,7 +29,8 @@ NLOHMANN_JSON_SERIALIZE_ENUM(AlgorithmChoice, {{INVALID, nullptr},
                                                {PROPOSED_ARBITRARY_RECONFIGURATION, "proposed_arbitrary_reconfiguration"},
                                                {PROPOSED_GRID_RECONFIGURATION, "proposed_grid_reconfiguration"},
                                                {PROPOSED_PART_ROWWISE_ONLY, "proposed_part_rowwise_only"},
-                                               {TETRIS_ROWWISE_ONLY, "tetris_rowwise_only"}});
+                                               {TETRIS_ROWWISE_ONLY, "tetris_rowwise_only"},
+                                               {HUNGARIAN, "hungarian"}});
 
 enum ProblemType
 {

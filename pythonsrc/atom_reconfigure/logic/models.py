@@ -5,6 +5,7 @@ from enum import Enum
 class AlgorithmChoice(str, Enum):
     GRID_TETRIS = "grid_tetris"
     ARBITRARY_TETRIS = "arbitrary_tetris"
+    HUNGARIAN = "hungarian"
     PROPOSED_ARBITRARY_RECONFIGURATION = "proposed_arbitrary_reconfiguration"
     PROPOSED_GRID_RECONFIGURATION = "proposed_grid_reconfiguration"
     PROPOSED_PART_ROWWISE_ONLY = "proposed_part_rowwise_only"

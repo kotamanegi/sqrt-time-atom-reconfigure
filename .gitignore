@@ -41,3 +41,6 @@ build
 
 # testcase result can be obtained from running programs.
 **/testcase_result.json
+
+# csv files are generated from data processing.
+**/*.csv

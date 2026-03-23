@@ -43,6 +43,41 @@ make build
 
 This creates `build/entrypoint`.
 
+## Download Large Files with Git LFS
+
+This repository tracks some large files with Git LFS.
+
+### Fresh clone
+
+```bash
+# Install Git LFS if needed (example for Ubuntu/Debian)
+sudo apt update
+sudo apt install git-lfs
+
+# Enable Git LFS in your Git environment
+git lfs install
+
+# Clone repository and download LFS files
+git clone https://github.com/kotamanegi/sqrt-time-atom-reconfigure.git
+cd sqrt-time-atom-reconfigure
+git lfs pull
+```
+
+### Existing clone
+
+If you cloned the repository before installing Git LFS, run:
+
+```bash
+git lfs install
+git lfs pull
+```
+
+### Download only a specific LFS file
+
+```bash
+git lfs pull --include="pythonsrc/2026-01-13-experiments-data.csv"
+```
+
 ## How to Run
 
 ### Quick single-case run (direct C++ execution)

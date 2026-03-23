@@ -152,7 +152,9 @@ State HybridArbitraryReconfiguration(vector<vector<int>> source_grid, vector<vec
     {
         logger &log = logger::get_instance();
         log.info("Two-step arbitrary reconfiguration failed: " + std::string(e.what()));
-        return ThreeStepArbitraryReconfiguration(source_grid, target_grid);
+        State three_step_result = ThreeStepArbitraryReconfiguration(source_grid, target_grid);
+        three_step_result.is_three_step_strategy_enabled = true;
+        return three_step_result;
     }
 }
 

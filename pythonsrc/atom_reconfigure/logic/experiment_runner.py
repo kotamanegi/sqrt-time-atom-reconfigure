@@ -48,26 +48,33 @@ def create_configures(path: str):
     print(f"[bold green]Creating configures...[/bold green]")
 
     # Grid Reconfiguration
-    number_of_atoms = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
+    number_of_atoms = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000]
+    probability = [0.5]
     testcaselist = []
     for atom_count in number_of_atoms:
-        expected_l = math.sqrt(atom_count * 2)
-        testcase = TestcaseGenerationSeed(
-            # 近い値を使うため、整数に変換
-            h=int(expected_l), 
-            w=int(expected_l), 
-            number_of_testcases=10000,
-            seed=998244353,
-            problem_type=ProblemType.GRID_RECONFIGURATION
-        )
-        testcaselist.append(testcase)
+        for p in probability:
+            expected_l = math.sqrt(atom_count * 2)
+            testcase = TestcaseGenerationSeed(
+                # 近い値を使うため、整数に変換
+                h=int(expected_l), 
+                w=int(expected_l), 
+                p=p,
+                number_of_testcases=10000,
+                seed=998244353,
+                problem_type=ProblemType.GRID_RECONFIGURATION
+            )
+            testcaselist.append(testcase)
 
     # アルゴリズム名をAlgorithmChoice enumに合わせる
     # Grid Reconfiguration
-    algorithms = [AlgorithmChoice.GRID_TETRIS, AlgorithmChoice.PROPOSED_GRID_RECONFIGURATION, AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION, AlgorithmChoice.HUNGARIAN]  # [AlgorithmChoice.TETRIS, など他のアルゴリズムも追加可能]
+    algorithms = [AlgorithmChoice.GRID_TETRIS, AlgorithmChoice.PROPOSED_GRID_RECONFIGURATION, AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION, AlgorithmChoice.HUNGARIAN, AlgorithmChoice.PROPOSED_GRID_WITHOUT_PEEPHOLE_RECONFIGURATION]  # [AlgorithmChoice.TETRIS, など他のアルゴリズムも追加可能]
     for algorithm in algorithms:
         for testcase in testcaselist:
-            new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_grid_{algorithm.value}_{testcase.h}_{testcase.w}")
+            if algorithm == AlgorithmChoice.HUNGARIAN and testcase.h >= 50:
+                # Hungarian法は大きなケースでは計算量が多すぎるためスキップ
+                continue
+    
+            new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_grid_{algorithm.value}_p_{testcase.p}_{testcase.h}_{testcase.w}")
             config = Config(
                 log_path=os.path.join(new_path, "log.json"),
                 analysis_path=os.path.join(new_path, "analysis.json"),
@@ -78,24 +85,34 @@ def create_configures(path: str):
             os.makedirs(new_path, exist_ok=True)
             with open(new_path + "/config.json", "w") as f:
                 f.write(config.model_dump_json())
-
+    
+    
+    # Grid Reconfiguration
+    number_of_atoms = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000]
+    probability = [0.5]
     testcaselist = []
     for atom_count in number_of_atoms:
-        expected_l = math.sqrt(atom_count * 2)
-        testcase = TestcaseGenerationSeed(
-            h=int(expected_l), 
-            w=int(expected_l), 
-            number_of_testcases=10000, 
-            seed=998244353,
-            problem_type=ProblemType.ARBITRARY_RECONFIGURATION
-        )
-        testcaselist.append(testcase)
-    
+        for p in probability:
+            expected_l = math.sqrt(atom_count * 2)
+            testcase = TestcaseGenerationSeed(
+                # 近い値を使うため、整数に変換
+                h=int(expected_l), 
+                w=int(expected_l), 
+                p=p,
+                number_of_testcases=10000,
+                seed=998244353,
+                problem_type=ProblemType.ARBITRARY_RECONFIGURATION
+            )
+            testcaselist.append(testcase)
+
     # Arbitrary Reconfiguration
     algorithms = [AlgorithmChoice.PROPOSED_ARBITRARY_RECONFIGURATION, AlgorithmChoice.ARBITRARY_TETRIS, AlgorithmChoice.HUNGARIAN]
     for algorithm in algorithms:
         for testcase in testcaselist:
-            new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_arbitrary_{algorithm.value}_{testcase.h}_{testcase.w}")
+            if algorithm == AlgorithmChoice.HUNGARIAN and testcase.h >= 50:
+                # Hungarian法は大きなケースでは計算量が多すぎるためスキップ
+                continue
+            new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_arbitrary_{algorithm.value}_p_{testcase.p}_{testcase.h}_{testcase.w}")
             config = Config(
                 log_path=os.path.join(new_path, "log.json"),
                 analysis_path=os.path.join(new_path, "analysis.json"),
@@ -107,12 +124,15 @@ def create_configures(path: str):
             with open(new_path + "/config.json", "w") as f:
                 f.write(config.model_dump_json())
     
+
+
     testcaselist = []
     for atom_count in number_of_atoms:
         expected_l = math.sqrt(atom_count * 2)
         testcase = TestcaseGenerationSeed(
             h=int(expected_l), 
             w=int(expected_l), 
+            p=0.5,
             number_of_testcases=10000, 
             seed=998244353,
             problem_type=ProblemType.PART_RANDOM_ROWWISE_RECONFIGURATION
@@ -123,7 +143,7 @@ def create_configures(path: str):
     algorithms = [AlgorithmChoice.PROPOSED_PART_ROWWISE_ONLY, AlgorithmChoice.TETRIS_ROWWISE_ONLY]
     for algorithm in algorithms:
         for testcase in testcaselist:
-            new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_random_rowwise_{algorithm.value}_{testcase.h}_{testcase.w}")
+            new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_random_rowwise_{algorithm.value}_p_{testcase.p}_{testcase.h}_{testcase.w}")
             config = Config(
                 log_path=os.path.join(new_path, "log.json"),
                 analysis_path=os.path.join(new_path, "analysis.json"),
@@ -141,6 +161,7 @@ def create_configures(path: str):
         testcase = TestcaseGenerationSeed(
             h=int(expected_l), 
             w=int(expected_l), 
+            p=0.5,
             number_of_testcases=10000, 
             seed=998244353,
             problem_type=ProblemType.PART_GATHER_ROWWISE_RECONFIGURATION
@@ -151,7 +172,7 @@ def create_configures(path: str):
     algorithms = [AlgorithmChoice.PROPOSED_PART_ROWWISE_ONLY, AlgorithmChoice.TETRIS_ROWWISE_ONLY]
     for algorithm in algorithms:
         for testcase in testcaselist:
-            new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_gather_rowwise_{algorithm.value}_{testcase.h}_{testcase.w}")
+            new_path = os.path.join(path, f"{str(testcase.h).zfill(6)}_gather_rowwise_{algorithm.value}_p_{testcase.p}_{testcase.h}_{testcase.w}")
             config = Config(
                 log_path=os.path.join(new_path, "log.json"),
                 analysis_path=os.path.join(new_path, "analysis.json"),

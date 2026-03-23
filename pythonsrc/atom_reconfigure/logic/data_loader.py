@@ -20,12 +20,15 @@ def load_analysises_rows(path: str) -> pd.DataFrame:
                 with open(filepath, "r") as f:
                     analysis = Analysis.parse_raw(f.read())
         if analysis and config:
+            print(f"Loading analysis from {pathname}")
+            print(f"- Probability: {config.testcase.p}")
             for x in analysis.scores_per_instance:
                 row = ExperimentResultRow(
                     algorithm=config.algorithm,
                     problem_type=config.testcase.problem_type,
                     problem_size_h=config.testcase.h,
                     problem_size_w=config.testcase.w,
+                    problem_p=config.testcase.p,
                     validate_solution=config.validate_solution,
                     elapsed_wall_time_seconds=analysis.elapsed_wall_time_seconds,
                     elapsed_cpu_time_seconds=analysis.elapsed_cpu_time_seconds,
@@ -35,7 +38,8 @@ def load_analysises_rows(path: str) -> pd.DataFrame:
                     movement_distance_squared=x.movement_distance_squared,
                     avg_moved_atoms=x.avg_moved_atoms,
                     avg_moved_distance=x.avg_moved_distance,
-                    avg_moved_count_per_atom=x.avg_moved_count_per_atom
+                    avg_moved_count_per_atom=x.avg_moved_count_per_atom,
+                    is_three_step_strategy_enabled=x.is_three_step_strategy_enabled
                 )
                 rows.append(row)
             loaded_count += 1

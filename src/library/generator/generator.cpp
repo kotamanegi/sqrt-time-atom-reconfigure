@@ -50,6 +50,10 @@ public:
         {
             generate_arbitrary_target(start, target_for_arbitrary_reconfiguration);
         }
+        else if (problem_type == ProblemType::L_RECONFIGURATION)
+        {
+            generate_L_shaped_target(start, target_for_arbitrary_reconfiguration);
+        }
         else if (problem_type == ProblemType::PART_RANDOM_ROWWISE_RECONFIGURATION)
         {
             generate_rowwise_reconfiguration_target(start, target_for_arbitrary_reconfiguration, false);
@@ -153,6 +157,54 @@ private:
         }
         assert(source_count == target_count);
     }
+
+    void generate_L_shaped_target(const Environment &start, Environment &target)
+    {
+        // Count total atoms in source configuration
+        int total_atoms = 0;
+        REP(i, n)
+        {
+            REP(j, n)
+            {
+                if (start.grid[i][j] == 1)
+                {
+                    total_atoms++;
+                }
+            }
+        }
+        for (int t = 0; t < n; ++t)
+        {
+            for (int i = 0; i < n; ++i)
+            {
+                if (total_atoms > 0 && target.grid[t][i] == 0)
+                {
+                    target.grid[t][i] = 1;
+                    total_atoms--;
+                }
+            }
+            for (int i = 0; i < n; ++i)
+            {
+                if (total_atoms > 0 && target.grid[i][t] == 0)
+                {
+                    target.grid[i][t] = 1;
+                    total_atoms--;
+                }
+            }
+        }
+
+        // Verify atom count conservation
+        int source_count = 0, target_count = 0;
+        REP(i, n)
+        {
+            REP(j, n)
+            {
+                source_count += start.grid[i][j];
+                target_count += target.grid[i][j];
+            }
+        }
+        assert(source_count == target_count);
+    }
+
     void generate_rowwise_reconfiguration_target(const Environment &start, Environment &target, bool gather)
     {
         // Create target grid by sorting each row of the start grid

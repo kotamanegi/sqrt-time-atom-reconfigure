@@ -17,6 +17,7 @@ enum AlgorithmChoice
     ARBITRARY_TETRIS,
     PROPOSED_ARBITRARY_RECONFIGURATION,
     PROPOSED_GRID_RECONFIGURATION,
+    PROPOSED_GRID_WITHOUT_PEEPHOLE_RECONFIGURATION,
     PROPOSED_PART_ROWWISE_ONLY,
     TETRIS_ROWWISE_ONLY,
     HUNGARIAN
@@ -28,6 +29,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(AlgorithmChoice, {{INVALID, nullptr},
                                                {ARBITRARY_TETRIS, "arbitrary_tetris"},
                                                {PROPOSED_ARBITRARY_RECONFIGURATION, "proposed_arbitrary_reconfiguration"},
                                                {PROPOSED_GRID_RECONFIGURATION, "proposed_grid_reconfiguration"},
+                                               {PROPOSED_GRID_WITHOUT_PEEPHOLE_RECONFIGURATION, "proposed_grid_without_peephole_reconfiguration"},
                                                {PROPOSED_PART_ROWWISE_ONLY, "proposed_part_rowwise_only"},
                                                {TETRIS_ROWWISE_ONLY, "tetris_rowwise_only"},
                                                {HUNGARIAN, "hungarian"}});
@@ -37,6 +39,7 @@ enum ProblemType
     INVALID_PROBLEM,
     ARBITRARY_RECONFIGURATION,
     GRID_RECONFIGURATION,
+    L_RECONFIGURATION,
     PART_RANDOM_ROWWISE_RECONFIGURATION,
     PART_GATHER_ROWWISE_RECONFIGURATION
 };
@@ -44,12 +47,14 @@ enum ProblemType
 NLOHMANN_JSON_SERIALIZE_ENUM(ProblemType, {{INVALID_PROBLEM, nullptr},
                                            {ARBITRARY_RECONFIGURATION, "arbitrary_reconfiguration"},
                                            {GRID_RECONFIGURATION, "grid_reconfiguration"},
+                                           {L_RECONFIGURATION, "l_reconfiguration"},
                                            {PART_RANDOM_ROWWISE_RECONFIGURATION, "part_random_rowwise_reconfiguration"},
                                            {PART_GATHER_ROWWISE_RECONFIGURATION, "part_gather_rowwise_reconfiguration"}});
 typedef struct TestcaseGenerationSeed
 {
     int h;
     int w;
+    double p;
     int seed;
     int number_of_testcases;
     ProblemType problem_type = ProblemType::INVALID_PROBLEM; // default to INVALID_PROBLEM
@@ -57,12 +62,13 @@ typedef struct TestcaseGenerationSeed
 
 void to_json(json &j, const TestcaseGenerationSeed &t)
 {
-    j = json{{"h", t.h}, {"w", t.w}, {"number_of_testcases", t.number_of_testcases}, {"seed", t.seed}, {"problem_type", t.problem_type}};
+    j = json{{"h", t.h}, {"w", t.w}, {"p", t.p}, {"number_of_testcases", t.number_of_testcases}, {"seed", t.seed}, {"problem_type", t.problem_type}};
 }
 void from_json(const json &j, TestcaseGenerationSeed &t)
 {
     j.at("h").get_to(t.h);
     j.at("w").get_to(t.w);
+    j.at("p").get_to(t.p);
     j.at("number_of_testcases").get_to(t.number_of_testcases);
     j.at("seed").get_to(t.seed);
     j.at("problem_type").get_to(t.problem_type);

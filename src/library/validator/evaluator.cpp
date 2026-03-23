@@ -12,7 +12,7 @@ SolutionEvaluationResult evaluate(State s, Environment env)
     if (s.placement.empty())
     {
         log.error("No placement found in the state. Marked as unsuccessful.");
-        return {false, 0, 0, 0.0};
+        return {false, false, 0, 0, 0.0};
     }
 
     SolutionEvaluationResult result;
@@ -22,6 +22,7 @@ SolutionEvaluationResult evaluate(State s, Environment env)
     result.avg_moved_atoms = 0.0;
     result.avg_moved_distance = 0.0;
     result.avg_moved_count_per_atom = 0.0;
+    result.is_three_step_strategy_enabled = s.is_three_step_strategy_enabled;
     result.is_successful = true;
 
     vector<vector<int>> grid = env.grid;

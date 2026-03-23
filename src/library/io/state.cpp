@@ -20,6 +20,7 @@ typedef struct State
 {
   vector<Move> placement;
   vector<vector<int>> grid;
+  bool is_three_step_strategy_enabled = false;
 } State;
 
 void from_json(const json &j, Move &m)

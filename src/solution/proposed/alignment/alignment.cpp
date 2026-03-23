@@ -92,7 +92,7 @@ void RightAlignment(State &state)
     return;
 }
 
-void UpAlignment(State &state)
+void UpAlignment(State &state, bool use_peephole = true)
 {
     const int h = state.grid.size();
     const int w = state.grid[0].size();
@@ -129,6 +129,13 @@ void UpAlignment(State &state)
         for (int r = 0; r < counter; ++r)
         {
             new_grid[r][c] = 1;
+        }
+    }
+    if (use_peephole == false)
+    {
+        for (int r = 0; r < h - 1; ++r)
+        {
+            state.placement.push_back(Down({r}, {}));
         }
     }
     state.grid = new_grid;

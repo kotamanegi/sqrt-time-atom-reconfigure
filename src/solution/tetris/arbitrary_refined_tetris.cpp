@@ -13,7 +13,7 @@ using namespace std;
 State arbitrary_tetris_solution(ProblemInstance problem)
 {
     // Tetris solution for arbitrary problem
-    assert(problem.problem_type == ARBITRARY_RECONFIGURATION);
+    assert(problem.problem_type == ARBITRARY_RECONFIGURATION || problem.problem_type == L_RECONFIGURATION);
 
     State result = State{{}};
     const int h = problem.start.h;
@@ -48,24 +48,9 @@ State arbitrary_tetris_solution(ProblemInstance problem)
             intermediate_states.push_back({Environment{h, w, gr.ConstructMatrix(start_row_sums, target_col_sums)}, 0});
             intermediate_states.push_back({target, 1});
         }
-        else if (gr.CanConstruct(target_row_sums, start_col_sums))
-        {
-            // 2 steps.
-            intermediate_states.push_back({Environment{h, w, gr.ConstructMatrix(target_row_sums, start_col_sums)}, 1});
-            intermediate_states.push_back({target, 0});
-        }
         else
         {
-            // 3 steps
-            vector<int> equalized_row_sums(start.h, 0);
-            int total_atoms = accumulate(start_row_sums.begin(), start_row_sums.end(), 0);
-            for (int i = 0; i < total_atoms; ++i)
-            {
-                equalized_row_sums[i % start.h]++;
-            }
-            intermediate_states.push_back({Environment{h, w, gr.ConstructMatrix(equalized_row_sums, start_col_sums)}, 1});
-            intermediate_states.push_back({Environment{h, w, gr.ConstructMatrix(equalized_row_sums, target_col_sums)}, 0});
-            intermediate_states.push_back({target, 1});
+            throw runtime_error("Gale-Ryser condition not satisfied between start and target");
         }
 
         result.grid = start.grid;
@@ -88,6 +73,7 @@ State arbitrary_tetris_solution(ProblemInstance problem)
     catch (...)
     {
         logging.error("Failed to create intermediate state");
+        result = State{{}};
         return result;
     }
     return result;

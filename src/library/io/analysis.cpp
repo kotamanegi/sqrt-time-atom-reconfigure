@@ -8,6 +8,7 @@ using json = nlohmann::json;
 typedef struct SolutionEvaluationResult
 {
     bool is_successful;
+    bool is_three_step_strategy_enabled;
     int number_of_captures;
     int movement_distance_linear;
     double movement_distance_squared;
@@ -27,6 +28,7 @@ typedef struct AnalysisInfo
 void from_json(const json &j, SolutionEvaluationResult &result)
 {
     j.at("is_successful").get_to(result.is_successful);
+    j.at("is_three_step_strategy_enabled").get_to(result.is_three_step_strategy_enabled);
     j.at("number_of_captures").get_to(result.number_of_captures);
     j.at("movement_distance_linear").get_to(result.movement_distance_linear);
     j.at("movement_distance_squared").get_to(result.movement_distance_squared);
@@ -39,6 +41,7 @@ void to_json(json &j, const SolutionEvaluationResult &result)
 {
     j = json{
         {"is_successful", result.is_successful},
+        {"is_three_step_strategy_enabled", result.is_three_step_strategy_enabled},
         {"movement_distance_linear", result.movement_distance_linear},
         {"movement_distance_squared", result.movement_distance_squared},
         {"number_of_captures", result.number_of_captures},

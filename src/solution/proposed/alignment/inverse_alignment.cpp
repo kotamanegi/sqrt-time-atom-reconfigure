@@ -6,7 +6,7 @@
 #include "library/logger/logger.cpp"
 #include "solution/proposed/elementary_operations/elementary_operations.cpp"
 
-void InverseLeftAlignment(State &left_aligned_state, vector<vector<int>> target_grid)
+void InverseLeftAlignment(State &left_aligned_state, vector<vector<int>> target_grid, bool use_peephole = true)
 {
     const int h = left_aligned_state.grid.size();
     const int w = left_aligned_state.grid[0].size();
@@ -45,7 +45,7 @@ void InverseLeftAlignment(State &left_aligned_state, vector<vector<int>> target_
                 row_remaining_counter[r]--;
             }
         }
-        if (R.size() != 0 && C.size() != 0)
+        if (use_peephole == false || (R.size() != 0 && C.size() != 0))
         {
             left_aligned_state.placement.push_back(Right(R, C)); // Right操作でギャップを挿入
         }

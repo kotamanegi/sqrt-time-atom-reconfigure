@@ -11,7 +11,7 @@
 #include "solution/proposed/problem_solving/arbitrary_reconfiguration.cpp"
 
 // Grid reconfiguration (optimized for square defect-free arrays)
-State GridReconfiguration(vector<vector<int>> source_grid)
+State GridReconfiguration(vector<vector<int>> source_grid, bool use_peephole = true)
 {
     const int h = source_grid.size();
     const int w = source_grid[0].size();
@@ -73,7 +73,9 @@ State GridReconfiguration(vector<vector<int>> source_grid)
                 }
             }
         }
-        return ThreeStepArbitraryReconfiguration(source_grid, target_grid);
+        State three_step_result = ThreeStepArbitraryReconfiguration(source_grid, target_grid);
+        three_step_result.is_three_step_strategy_enabled = true;
+        return three_step_result;
     }
 
     // Phase 1: Row-wise compaction with staggered pattern
@@ -111,10 +113,11 @@ State GridReconfiguration(vector<vector<int>> source_grid)
     State solution_state;
     solution_state.grid = source_grid;
     solution_state.placement = vector<Move>();
+    solution_state.is_three_step_strategy_enabled = false;
     // Apply partial row-wise reconfiguration (only L columns matter)
-    PartialRowWiseReconfiguration(solution_state, intermediate_grid, L);
+    PartialRowWiseReconfiguration(solution_state, intermediate_grid, L, use_peephole);
 
     // Phase 2: Up-align
-    UpAlignment(solution_state);
+    UpAlignment(solution_state, use_peephole);
     return solution_state;
 }

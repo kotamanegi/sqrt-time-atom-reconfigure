@@ -67,7 +67,7 @@ void ColumnWiseReconfiguration(State &source_state, vector<vector<int>> target_g
 
 // Optimized row-wise reconfiguration with "don't care" columns
 // Only the leftmost 'columns_to_configure' columns are configured precisely
-void PartialRowWiseReconfiguration(State &source_state, vector<vector<int>> target_grid, int columns_to_configure)
+void PartialRowWiseReconfiguration(State &source_state, vector<vector<int>> target_grid, int columns_to_configure, bool use_peephole = true)
 {
     const int h = source_state.grid.size();
     const int w = source_state.grid[0].size();
@@ -124,7 +124,7 @@ void PartialRowWiseReconfiguration(State &source_state, vector<vector<int>> targ
     }
 
     // Step 3: Apply inverse left-align to reach partial target configuration
-    InverseLeftAlignment(source_state, partial_target_grid);
+    InverseLeftAlignment(source_state, partial_target_grid, use_peephole);
     return;
 }
 

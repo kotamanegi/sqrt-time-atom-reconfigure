@@ -26,7 +26,7 @@ void execute()
 
     // generate testcases
     log.info("Initializing ProblemInstanceGenerator...");
-    ProblemInstanceGenerator generator(config.testcase.h, 0.5, config.testcase.problem_type, config.testcase.seed);
+    ProblemInstanceGenerator generator(config.testcase.h, config.testcase.p, config.testcase.problem_type, config.testcase.seed);
     log.info("Initialized ProblemInstanceGenerator.");
 
     // execute testcases
@@ -118,7 +118,7 @@ State execute_solver(Config &config, ProblemInstance testcase)
     }
     if (config.algorithm == AlgorithmChoice::PROPOSED_GRID_RECONFIGURATION)
     {
-        return GridReconfiguration(testcase.start.grid);
+        return GridReconfiguration(testcase.start.grid, true);
     }
     if (config.algorithm == AlgorithmChoice::PROPOSED_ARBITRARY_RECONFIGURATION)
     {
@@ -130,6 +130,10 @@ State execute_solver(Config &config, ProblemInstance testcase)
         {
             return HybridArbitraryReconfiguration(testcase.start.grid, testcase.target_for_arbitrary_reconfiguration.grid);
         }
+    }
+    if (config.algorithm == AlgorithmChoice::PROPOSED_GRID_WITHOUT_PEEPHOLE_RECONFIGURATION)
+    {
+        return GridReconfiguration(testcase.start.grid, false);
     }
     if (config.algorithm == AlgorithmChoice::PROPOSED_PART_ROWWISE_ONLY)
     {
